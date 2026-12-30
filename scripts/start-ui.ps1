@@ -19,6 +19,11 @@ if (-not (Test-Path -LiteralPath $py)) {
   if ($uv) {
     Write-Host '未找到 .venv，用 uv 定位 Python 3.12 ...'
     $found = & $uv.Source python find 3.12 2>$null
+    if ($LASTEXITCODE -ne 0 -or -not $found) {
+      Write-Host '本机还没有 Python 3.12，让 uv 下载一份（只此一次）...'
+      & $uv.Source python install 3.12 2>$null | Out-Null
+      if ($LASTEXITCODE -eq 0) { $found = & $uv.Source python find 3.12 2>$null }
+    }
     if ($LASTEXITCODE -eq 0 -and $found) { $py = ($found | Select-Object -Last 1).Trim() }
   }
 }

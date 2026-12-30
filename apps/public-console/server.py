@@ -167,7 +167,7 @@ def get_state() -> dict:
             "status": r["status"], "reflection": r["reflection"], "rule": r["rule"],
         })
     counts = {"observations": len(observations), "runs": len(rows), "completed": sum(1 for r in rows if r["status"] == "completed"), "unknown": sum(1 for r in rows if r["status"] == "unknown"), "failed": sum(1 for r in rows if r["status"] == "failed")}
-    return {"ok": True, "mode": "local-demo", "version": "0.6.2", "subject": SUBJECT, "observations": observations, "runs": runs, "counts": counts, "goals": GOALS, "time": now_iso()}
+    return {"ok": True, "mode": "local-demo", "version": "0.6.3", "subject": SUBJECT, "observations": observations, "runs": runs, "counts": counts, "goals": GOALS, "time": now_iso()}
 
 
 def reset_demo() -> None:
@@ -177,7 +177,7 @@ def reset_demo() -> None:
 
 
 class Handler(SimpleHTTPRequestHandler):
-    server_version = "HuijiPublicConsole/0.6.2"
+    server_version = "HuijiPublicConsole/0.6.3"
 
     def log_message(self, fmt, *args):
         return
@@ -196,7 +196,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/state":
             return self.send_json(get_state())
         if path == "/api/health":
-            return self.send_json({"ok": True, "mode": "local-demo", "version": "0.6.2"})
+            return self.send_json({"ok": True, "mode": "local-demo", "version": "0.6.3"})
         if path in ("/", "/index.html"):
             file = STATIC / "index.html"
         else:
@@ -235,20 +235,38 @@ class Handler(SimpleHTTPRequestHandler):
         return self.send_json({"ok": False, "error": "not found"}, 404)
 
 
+def _open_browser(url: str) -> None:
+    """Best-effort browser launch for Windows/macOS/Linux."""
+    try:
+        if os.name == "nt":
+            try:
+                os.startfile(url)  # type: ignore[attr-defined]
+                return
+            except OSError:
+                pass
+        if not webbrowser.open(url):
+            print(f"浏览器没有自动打开；请手动复制到浏览器：{url}", flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print(f"无法自动打开浏览器（{type(exc).__name__}: {exc}）；请手动打开：{url}", flush=True)
+
+
 def main() -> None:
     port = int(os.environ.get("HUIJI_PUBLIC_UI_PORT", "8788"))
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     seed_observations()
     get_state()
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    except OSError as exc:
+        print(f"无法监听 127.0.0.1:{port}（{exc}）。", flush=True)
+        print(f"可能端口被占用；请换一个端口：pwsh -File .\\scripts\\start-ui.ps1 -Port {port + 1}", flush=True)
+        raise SystemExit(1)
     url = f"http://127.0.0.1:{port}/"
     print(f"枢机架构台 · 本地可运行 UI: {url}", flush=True)
-    print("按 Ctrl+C 停止；数据只保存在本机 .local/public-console/", flush=True)
+    print("请保持本窗口打开；按 Ctrl+C 停止。数据只保存在本机 .local/public-console/", flush=True)
     if os.environ.get("HUIJI_NO_BROWSER") != "1":
-        try:
-            webbrowser.open(url)
-        except Exception:
-            pass
+        threading.Timer(0.6, _open_browser, args=(url,)).start()
+        print("浏览器若未自动弹出，请手动复制上面的地址打开。", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

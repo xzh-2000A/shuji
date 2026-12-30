@@ -1,6 +1,8 @@
-# 枢机架构安装指南（v0.6.2）
+# 枢机架构安装指南（v0.6.3）
 
 ## 0. 一条命令打开新 UI（推荐先做这个）
+
+> 解压后请先进入 huiji-architecture-0.6.3 文件夹，再运行下面的命令；start-ui.ps1 会保持在该窗口运行。
 
 解压后直接运行（不需要数据库、模型密钥、npm）：
 
@@ -8,7 +10,7 @@
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-ui.ps1
 ```
 
-脚本会用 .venv、或 uv 自动定位的 Python 3.12（或系统 python）启动 pps/public-console/server.py，并在浏览器打开 http://127.0.0.1:8788/ 。在页面写一条观察即可跑完「观察 → 评价 → 决定 → 行动/独立回读 → 反思」，数据保存在本机 .local/public-console/。这是公开演示 UI（规则驱动、不调用大模型）；下面是完整构建与完整本地栈。
+脚本会用 .venv、或 uv 自动定位的 Python 3.12（或系统 python）启动 apps/public-console/server.py，并在浏览器打开 http://127.0.0.1:8788/ 。在页面写一条观察即可跑完「观察 → 评价 → 决定 → 行动/独立回读 → 反思」，数据保存在本机 .local/public-console/。这是公开演示 UI（规则驱动、不调用大模型）；下面是完整构建与完整本地栈。
 
 ## 1. 环境要求
 
@@ -29,7 +31,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\quickstart.ps1
 1. 检查 `uv`，创建 `.venv`（Python 3.12）；
 2. `uv sync --frozen --extra dev` 安装锁定依赖；
 3. 在 `apps/web` 执行 `npm ci` 与 `npm run build`；
-4. 运行核心离线测试（工具注册/召回与观察存储，共 8 项）；
+4. 运行核心离线测试（工具注册/召回与观察存储，共 10 项）；
 5. `scripts/public-check.ps1` 只读核对环境与产物，必须 0 项 FAIL。
 
 可选开关：`-SkipWeb`（只跑后端）、`-SkipTests`。
@@ -84,7 +86,7 @@ pwsh -NoProfile -File .\scripts\start-public.ps1
 
 该脚本调用 `scripts/runtime.py start` 装配已登记的本地服务。请只在本机回环地址使用，不要把调试端口暴露到公网。
 
-> 如实说明：发行包的核心快速开始（依赖安装、CLI、前端构建、8 项离线测试、公开检查）已实测通过；完整本地栈依赖的外部服务需按上表与脚本准备，未在发行包内做"零配置一键启动"验证。其余平台未实测。
+> 如实说明：发行包的核心快速开始（依赖安装、CLI、前端构建、10 项离线测试、公开检查）已实测通过；完整本地栈依赖的外部服务需按上表与脚本准备，未在发行包内做"零配置一键启动"验证。其余平台未实测。
 
 ## 6. 常见问题
 
