@@ -1,0 +1,192 @@
+{
+  "contract_schema": "huiji.contract/1",
+  "domains": {
+    "action": {
+      "file": "action.schema.json",
+      "model_count": 7,
+      "models": [
+        "ActionAttempt",
+        "ActionIntent",
+        "AuthorizationDecision",
+        "PolicyDecision",
+        "Receipt",
+        "Reconciliation",
+        "WorldReadback"
+      ],
+      "semantic_guards": 3,
+      "sha256": "f09785ec52de799140a17fc57f3e11e9e6845db5ecd36befae1cb57615055107"
+    },
+    "affect": {
+      "file": "affect.schema.json",
+      "model_count": 3,
+      "models": [
+        "AffectState",
+        "Appraisal",
+        "DecayRecord"
+      ],
+      "semantic_guards": 1,
+      "sha256": "b2f9b4949beb66b0f579f3b5b60265ca4d69e6f5fcec3e8bb30da5c9a3f5de49"
+    },
+    "clock": {
+      "file": "clock.schema.json",
+      "model_count": 5,
+      "models": [
+        "ClockSnapshot",
+        "EventTimes",
+        "TimeInterval",
+        "Timer",
+        "WaitCondition"
+      ],
+      "semantic_guards": 1,
+      "sha256": "db1622dbf229cc23fab15b150de2822d8f0ec42d7d92a3fab1b421900579781b"
+    },
+    "cognition": {
+      "file": "cognition.schema.json",
+      "model_count": 7,
+      "models": [
+        "AttentionSelection",
+        "Counterexample",
+        "DecisionRecord",
+        "DeliberationRun",
+        "Option",
+        "ReflectionRecord",
+        "RejectedOption"
+      ],
+      "semantic_guards": 3,
+      "sha256": "54ae5d245222ba118f39b58090ed95d1a5af47815fc8615514575e4bfc79e334"
+    },
+    "continuity": {
+      "file": "continuity.schema.json",
+      "model_count": 6,
+      "models": [
+        "ModelMigrationTrial",
+        "RollbackPoint",
+        "SkillVersion",
+        "StorySnapshot",
+        "TraitObservation",
+        "TraitProfile"
+      ],
+      "semantic_guards": 1,
+      "sha256": "c3c26fc04aff0df8e182afe24d1c2f5d9f1bcf08a10d9781dcf28a496a060e9d"
+    },
+    "events": {
+      "file": "events.schema.json",
+      "model_count": 9,
+      "models": [
+        "Alert",
+        "Backup",
+        "Deployment",
+        "DomainEvent",
+        "Incident",
+        "Migration",
+        "OutboxRecord",
+        "ProjectionCheckpoint",
+        "RawEvent"
+      ],
+      "semantic_guards": 1,
+      "sha256": "a210bcca958e0c9986d12eb6bd4400ddff1c98bf8dcc96a59aebb80d338c8806"
+    },
+    "goals": {
+      "file": "goals.schema.json",
+      "model_count": 5,
+      "models": [
+        "Commitment",
+        "Goal",
+        "GoalTransition",
+        "GoalVersion",
+        "SelfInitiatedQuestion"
+      ],
+      "semantic_guards": 0,
+      "sha256": "ab4c7adb6390ab5c6d21f401482e7a74037915b5e88fb816e6ee4d62df2a4ca6"
+    },
+    "ids": {
+      "file": "ids.schema.json",
+      "model_count": 5,
+      "models": [
+        "ConsentGrant",
+        "IdentityBinding",
+        "RepresentationBoundary",
+        "Revocation",
+        "Subject"
+      ],
+      "semantic_guards": 0,
+      "sha256": "e5164715ee7cc4620c7e248d708c3ddadb538c4ebcb94cd9e981b0dd21a1c8da"
+    },
+    "interoception": {
+      "file": "interoception.schema.json",
+      "model_count": 4,
+      "models": [
+        "AggregatedState",
+        "SelfReport",
+        "TelemetrySample",
+        "ThresholdEvent"
+      ],
+      "semantic_guards": 0,
+      "sha256": "717651615a1d91e2c3c8e4bf29f750c2329461cb78da8975080b05f45a29d1d3"
+    },
+    "memory": {
+      "file": "memory.schema.json",
+      "model_count": 7,
+      "models": [
+        "EvidenceLink",
+        "MemoryConflict",
+        "MemoryItem",
+        "MemoryUseEvent",
+        "MemoryVersion",
+        "Retraction",
+        "Source"
+      ],
+      "semantic_guards": 2,
+      "sha256": "947b306af993b3c693b7d378fd6ff91231ad8c15af280c5966c7a3c9ac02c541"
+    },
+    "research": {
+      "file": "research.schema.json",
+      "model_count": 10,
+      "models": [
+        "Contribution",
+        "DatasetSlice",
+        "Experiment",
+        "ExperimentRun",
+        "Finding",
+        "Hypothesis",
+        "Preregistration",
+        "ReproductionPack",
+        "ResearchQuestion",
+        "Review"
+      ],
+      "semantic_guards": 1,
+      "sha256": "b264025c0469829f6af61f6b8fa233b661a5b90c25b88cdcdae4c4c2467e845e"
+    },
+    "workshop": {
+      "file": "workshop.schema.json",
+      "model_count": 4,
+      "models": [
+        "Comparison",
+        "DraftBranch",
+        "Restoration",
+        "WorkshopContribution"
+      ],
+      "semantic_guards": 0,
+      "sha256": "264b0719f86593eb5311d98a924dee845980b39ffdc970a23c1bd1aeaef0bf2e"
+    },
+    "world": {
+      "file": "world.schema.json",
+      "model_count": 5,
+      "models": [
+        "Artifact",
+        "CommandLog",
+        "SimulationRun",
+        "WorldEntity",
+        "WorldSnapshot"
+      ],
+      "semantic_guards": 0,
+      "sha256": "fee0475afe19cd896f85e411f0479c8bc040b1508f2e06c87331a2c0f18d47b4"
+    }
+  },
+  "json_schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "note": "结构契约工件覆盖 13 领域；跨字段语义规则仅由 Pydantic 运行时执行，并非数据库/服务/验收证明。",
+  "package_version": "0.1.0",
+  "schema": "huiji.contract-schema-manifest/1",
+  "total_models": 77,
+  "total_semantic_guards": 13
+}

@@ -1,0 +1,323 @@
+# 枢机｜双端共用产品文案（唯一来源）
+# 用法：Windows 端作为内嵌资源读取；安卓端复制到 app/src/main/assets/ 后读取。两端只读不改。
+# 格式：key=value；值里的 \n 表示换行；# 开头为注释；键只用小写字母、数字和点。
+# 纪律：状态一律「形状 + 文字」，不靠颜色区分；任何一处都不许把未接说成已接。
+# 版本：A-文案-草案-01（工01.1，M4 提出，未升版）
+
+app.name=枢机
+app.window.title=枢机 · 人的工作区
+app.tagline=没有网络、模型、Key 或公共账号也能进来：写自己的事，手动改，随时回来看。
+
+nav.workspace=工作区
+nav.home=家
+nav.public=公共空间
+nav.tutorial=教程
+nav.notice=首次说明
+nav.back.to.thing=返回事情页
+nav.back.to.workspace=返回工作区
+
+hdr.current.thing=当前事情
+hdr.none=（还没有）
+hdr.save=保存
+hdr.identity=身份
+hdr.carrier=载体
+
+zoom.label=缩放
+zoom.value={0}%
+btn.zoom.in=放大
+btn.zoom.out=缩小
+btn.zoom.reset=回到 100%
+
+btn.new.thing=新建一件事
+btn.save=保存
+btn.query=按原变更查询
+btn.readback=回读已确认版
+btn.pick.material=选一份材料
+btn.add.item=添加一条
+btn.remove.item=删除
+btn.notice.dismiss=我知道了（这不构成任何授权）
+btn.open=打开
+btn.continue.thing=继续上一次在做的事
+
+list.title=本窗口的草稿
+list.note=这些只是本次打开窗口里的草稿，不是主本。C 未接时没有已保存的事可以回读。
+list.empty=这个窗口里还没有事。点「新建一件事」开始写。
+list.badge=◇ 未保存草稿
+ws.list.count=本窗口草稿 {0} 份
+
+thing.header=这件事
+thing.slot.note=草稿位 {0}（本窗口内部标识，不是 C 的 workRef）
+thing.title.label=这件事叫什么
+thing.need.label=你想做什么（用自己的话）
+thing.material.label=获准文字（可以粘贴）
+thing.material.hint=粘贴或手写你有权处理的文字。选材料不把文件自动交给居民或工具；本版没有接通任何一方。
+thing.items.label=我自己列的条目
+thing.item.text.label=条目
+thing.item.note.label=出处或备注
+thing.items.empty=还没有条目。点「添加一条」自己写。
+thing.status.title=现在的状态
+
+status.save.label=保存状态
+status.save.unsaved=◇ 尚未保存
+status.save.pending=◆ 保存待核
+status.save.saved=● 已保存
+status.save.conflict=▲ 基版冲突，待我合并
+status.save.rejected=✕ 未受理
+status.save.note=保存只针对我自己的记录，不表示递达，也不表示执行。
+
+status.identity.label=本家身份
+status.identity.unverified=◌ 本家身份待核
+status.identity.none=○ 这里还没有居民
+status.identity.verified=● 本家身份已核
+status.identity.note=C 未响应时只能说不能核，不能据此判断有没有居民。本版不自动建家、不造居民。
+
+status.carrier.label=本机留存载体
+status.carrier.unknown=◌ 未能核（F 未接）
+status.carrier.known=● 本机留存载体已核
+status.carrier.note=F 未接时不能声称可恢复。关窗或重开不保证未确认的编辑还在。
+
+status.change.label=本次变更标识
+status.base.label=提交基版
+status.change.none=（还没发起过保存）
+status.change.note=变更标识在发起前就由 A 生成并留着，首次回执丢了也能按它查询。
+status.window.note=本窗口的草稿不是主本：C 没有回执之前不会显示「已保存」。
+
+status.source.a=来源：A 的暂存编辑态
+status.source.c=来源：C 回执
+status.source.c.none=来源：C 未响应
+status.source.f=来源：F 报告
+status.source.f.none=来源：F 未接
+status.source.injected=来源：调试注入的合成样例，不是 C 的真实回执
+
+attempt.title=保存尝试记录
+attempt.none=这个窗口里还没有发起过保存。
+attempt.line={0}｜基版 {1}｜{2}｜{3}
+attempt.unresolved=未核
+attempt.resolved=已核
+attempt.definite=结果已明确
+attempt.base.new=（新建，尚无 C 的 workRef@workRev）
+attempt.base.none=（未核）
+attempt.base.injected=（合成样例）{0}
+
+conflict.title=基版冲突：由我合并
+conflict.current.label=C 侧当前版（只读）
+conflict.mine.label=我未保存的编辑（没有被覆盖）
+conflict.btn.keep.mine=以我的编辑继续
+conflict.btn.use.current=以 C 侧当前版作底稿
+conflict.note=两个按钮都不保存、不替你提交；换了底稿也不会显示「已保存」。
+conflict.keep.note=底稿仍是我的编辑，没有换成 C 侧当前版。下一次保存仍按原基版 {0} 提交；如果不把 C 侧当前版并进来，C 可能再次报基版不符。C 侧当前版留在下方可随时对照。
+conflict.use.note=提交基版已改为 {0}；我刚才的编辑没有被丢掉，见下方「刚被替换的我的编辑」。
+
+choice.title=三种做法（各自独立，不互相顶替）
+choice.resident=请居民
+choice.resident.state=未派发
+choice.resident.why=缺项：B 本地居民运行未接，C 未接，本家身份待核，不能核有没有居民、是谁、接不接话。没有真实供给，不派发，也不替它作答。
+choice.tool=直用工具
+choice.tool.state=未派发
+choice.tool.why=缺项：D 功能态未接，E 权限与效果守护未接，没有已开放、当前可用且获准的工具清单。没有真实供给，不派发，也不换云、换费用或换接收方。
+choice.self=自己做
+choice.self.state=可在本窗口手写
+choice.self.why=不经过居民和工具：上面几个框就是我自己写的地方。写完仍只是本窗口的草稿，C 未接时不会变成已保存。
+
+err.c.notconnected=C 未接：没有可保存的主本。
+err.c.receiptlost=C 的回执丢失：不能据此说已保存，也不能重投。
+err.c.conflict=C 报基版不符：我的编辑没有被覆盖。
+err.c.rejected=C 未受理本次变更：编辑仍在，没有被覆盖。
+err.f.notconnected=F 未接：系统选择文件、可用能力和视图生命周期都没有接上。
+err.unverifiable=未能核：不能据此判断有没有。
+err.none=（无错误）
+
+save.result.notconnected=本次变更 {0}：C 未接，没有落到任何地方。编辑仍在本窗口。
+save.result.receiptlost=本次变更 {0}：C 的回执丢失，结果未核。先按原变更查询，不重投、不覆盖。
+save.result.conflict=本次变更 {0}：C 报基版不符，我的编辑没有被覆盖，见下方并列。
+save.result.rejected=本次变更 {0}：C 未受理。编辑仍在。
+save.result.confirmed=本次变更 {0}：已保存为 {1}@{2}。来源：C 的持久回执。
+save.blocked.resubmit=上一次保存（{0}）结果未核，内容也没有变：先按原变更查询，不重投。
+save.blocked.conflict=上一次保存（{0}）报基版不符：先在下方合并，再另起新变更。
+save.newchange=内容已经变了，另起一次新变更：{0}。
+save.blocked.nodraft=这个窗口里还没有事可保存：先新建一件事。
+save.base.label=提交基版：{0}
+save.newchange.tag=（内容已变，另起新变更）
+
+query.title=按原变更查询
+query.none=这个窗口里还没有发起过保存，没有可查的变更标识。
+query.result.notfound=按原变更 {0} 查询：C 未接，查不到结果。仍是「保存待核」，不重投、不改标识。
+query.result.found=按原变更 {0} 查询到结果：已保存为 {1}@{2}。来源：C 回执。
+query.result.found.changed=按原变更 {0} 查询到结果：已保存为 {1}@{2}。但你之后又改过内容，当前编辑仍未保存，需要另起新变更。
+query.result.notconnected=按原变更 {0} 查询：C 未接，没有回应，结果未核。不重投、不改标识。
+query.result.nopending=这个窗口里没有结果未核的变更可查（最近一次变更：{0}）。
+
+readback.title=回读已确认版
+readback.none=C 未接：没有可回读的版本。本窗口只有未保存草稿。
+readback.ok=已回读到 C 确认的版本：{0}@{1}。来源：C 回执。
+readback.view.label=C 已确认版（只读，不会盖掉我的编辑）
+
+pick.result.notconnected=F 未接：系统选择文件没有接上，不能选材料。可以改用粘贴获准文字。
+pick.result.picked=系统选中了材料引用：{0}（访问范围：{1}）。选择材料不等于把它交给居民或工具。
+
+home.title=家
+home.lead=这里是你和居民共同的地方。本版没有接通 C，所以只能说「不能核」，不能说「没有」。
+home.identity.title=身份
+home.identity.body=本家身份待核。C 未响应时不能判断有没有居民、是谁；本版不自动建家、不造居民、不补投草稿。
+home.connect.title=连接
+home.connect.body=未接。B 本地居民运行与 F 设备适配都没有接上，所以这里不显示「可联系」「休息」或「处理中」；这些状态只能由 B 的有效自述和 F 的当前载体支持。
+home.arrange.title=共同布置
+home.arrange.body=未接。共同布置要双方对同一版同意、C 提交、F 在本机呈现；本版不提供提案、预览或切换，也不模拟居民同意。
+home.back=返回事情页
+
+public.title=公共空间
+public.lead=公共服务未接。受影响的只有下面两项；本机工作区不受影响。
+public.course.title=课程与馆架
+public.course.state=未接
+public.course.why=缺项：H 课程与馆未接，G 公共登记未接，没有可核的供给、版本与停发状态。本版不显示任何馆藏、课程或目录，也不提供「另存到本机」或复制入口。
+public.visit.title=本域来访
+public.visit.state=未接
+public.visit.why=缺项：I 往来与活动未接，G 未接，没有可核的身份、规则与接待端。本版不显示任何来访、房间或拒绝。
+public.note=离线新手教程和公共课程是两回事：教程可读，不代表馆架可用。
+public.back=返回事情页
+
+tutorial.title=离线新手教程
+tutorial.lead=这一页不需要网络、模型、Key 或账号。它只教怎么读一份通知、怎么自己整理，不替你发出任何东西。不用学完才能进来，也可以先关掉以后再看。
+tutorial.s1.title=一、现在缺什么
+tutorial.s1.body=本版没有接通居民，也没有接通工具。所以这里没有任何真实回答：没有人替你整理，也没有人在读你的话。你写下的内容只在这个窗口里，C 未接时不会变成「已保存」。缺什么就说什么，不假装有。
+tutorial.s2.title=二、读一份通知，先找四样
+tutorial.s2.body=时间、地点、要带什么、名额。逐句读，读到就记下它在哪一句；没写到就写「原文未写」，不要猜。名额最容易漏：通知常写「名额有限」，那不是数字。
+tutorial.s3.title=三、示例（不是真实回答）
+tutorial.s3.body=下面是一份合成通知和一份整理示范，只用来说明怎么读。它不是谁给你的答复，也不出自居民或工具。\n\n示例通知（合成材料）：本周六下午两点，社区活动室读书会。请自带一本书。名额有限，报名请找主办方。\n\n示例整理：\n· 时间：周六下午两点（示例通知第一句）\n· 地点：社区活动室（示例通知第一句）\n· 要带：一本书（示例通知第二句）\n· 名额：原文只写「名额有限」，没写还剩多少。缺项，写「原文未写，待主办方确认」。
+tutorial.s4.title=四、两份通知说法相反
+tutorial.s4.body=把两条都记下来，各自标出处，并列放着，不要替它们裁一个。哪条更新、哪条算数，只有主办方能定；你可以标「待核」，也可以自己去问。
+tutorial.s5.title=五、改一处，别抹掉其余
+tutorial.s5.body=改错了或改了主意，只动那一处；别的条目和它们的出处要留着。改完仍然是草稿：C 没有回执之前，不会显示「已保存」。
+tutorial.s6.title=六、真实回答在哪里
+tutorial.s6.body=本版没有。居民接通、工具开放且获准之后，回答会带着来源、对象和版本单独显示，并且和示例分开；没有来源的东西不会被当成回答。居民也可以拒绝、稍后或不表态，那不是故障。
+tutorial.s7.title=七、这一页不会替你做什么
+tutorial.s7.body=不会替你报名、发出、付款、装东西或远程控制。首版也不提供这四类入口。
+tutorial.example.tag=示例（不是真实回答）
+tutorial.real.tag=真实回答
+tutorial.real.body=本版没有真实回答：居民未接、工具未接。示例不是回答。
+tutorial.back=返回事情页
+
+notice.title=首次说明
+notice.body=先说几件事，都很短。\n\n一、居民可以说不。\n居民是可能拒绝的：它可以愿意、拒绝、稍后，或者不表态。它拒绝不等于故障，也不等于你做错了；你仍然可以自己写、自己做，或另选已开放且获准的工具。\n\n二、资源是谁的，谁说了算。\n你的设备、文件、钱和获准的模型由你提供、归你支配，可以给、暂停或收回。居民的经历和私有作品归它自己。平台不碰人格，只在许可范围内存、稳、测。\n\n三、五条底线。\n不冒充真人、不碰未成年、不欺诈、不伪造他人形象、不做危害社会的事；其余按适用法规。规则不明时，先暂停有疑问的那一项对外能力，不关掉你本地的家。\n\n四、出域逐项许可。\n把任何内容送出本家，都要一次一项说清：发给谁、作什么用、期限多长、费用多少、能不能撤回。看过这一页不等于同意；以后每一项仍要单独问。\n\n五、失联会怎样。\n失联只暂停有风险的对外动作，不等于注销，也不等于谁可以替你处置；恢复联系后要重新核当前许可。本地能做的事不因失联被关掉。\n\n外发、付款、自动装件、远程控制，首版都不提供入口。
+notice.footer=本版不记「已读过」，每次打开都会再看到这一页。不勾选、不考试、不挡入口。
+
+exit.title=有未保存的编辑
+exit.body=当前有未保存的编辑（{0} 份草稿）。C 未接，这些编辑没有存到任何地方。\n离开这个窗口后不会恢复，也不承诺重开还在。\n\n要离开吗？
+exit.leave=离开（不保存）
+exit.stay=留下继续改
+exit.draft.line=· {0}：{1}
+exit.untitled=（未命名）
+
+debug.title=调试入口（只注入失败形态）
+debug.mode.label=注入形态
+debug.mode.none=不注入（C 未接）
+debug.mode.receiptlost=注入：C 回执丢失
+debug.mode.conflict=注入：C 报基版冲突
+debug.mode.rejected=注入：C 未受理
+debug.note=注入只能产生「回执丢失」「基版冲突」「未受理」或「未接」，不能产生成功回执。本版任何路径都显示不出「已保存」。
+debug.flag=调试注入已开启
+debug.selfcheck.ok=启动自检：四条失败路径都没有产生「已保存」（{0}）。
+debug.selfcheck.fail=启动自检失败：出现了「已保存」路径（{0}）。这是缺陷，请把 run-log.jsonl 交给 Sol。
+debug.selfcheck.title=启动自检（可复核的反例检查）
+
+footer.keys=键盘：Tab 移动焦点；Esc 返回事情页；Ctrl+1 工作区、Ctrl+2 家、Ctrl+3 公共空间、Ctrl+4 教程、Ctrl+5 首次说明；Ctrl+S 保存；Ctrl+Shift+Q 按原变更查询；Ctrl+加号、Ctrl+减号、Ctrl+0 缩放。
+footer.narrow=窄窗：单列显示，返回按钮在标题行。
+footer.wide=宽窗：左侧去处与草稿，右侧事情页。
+footer.meta=文案来源：{0}（{1} 键）｜接口草案标识：A-C-草案-01、A-F-草案-01
+
+outcome.notconnected=未接：C 没有收到
+outcome.receiptlost=回执丢失：结果未核
+outcome.conflict=基版冲突
+outcome.rejected=未受理
+outcome.confirmed=已保存
+conflict.injected.tag=（合成样例，不是 C 的真实回执）
+conflict.stash.label=刚被替换的我的编辑（未保存，可取回）
+conflict.stash.take=取回这份编辑
+conflict.stash.note=取回只换回编辑框里的底稿，不会保存。
+conflict.kept.mine=已按我的编辑继续：没有保存，也没有替我合并。
+conflict.used.current=已换成 C 侧当前版作底稿，没有保存。
+stash.taken=已取回刚才那份编辑：只是换了编辑框里的底稿，没有保存。
+
+calllog.title=接点调用记录（{0} 条）
+calllog.line={0}｜{1}｜{2}｜入：{3}｜回：{4}｜错：{5}
+calllog.empty=还没有调用记录。
+
+status.lifecycle.label=视图生命周期
+status.lifecycle.none=尚未上报
+status.lifecycle.value=最近一次上报：{2}｜{0}（{1}）
+status.change.pending=（待核：{0}）
+status.readback.none=（尚未回读）
+status.items.count=条目 {0} 条
+debug.toggle=调试入口
+status.inject.none=未注入
+lifecycle.activated=视图进入前台
+lifecycle.deactivated=视图退到后台
+lifecycle.closing=窗口正在关闭
+
+choice.self.btn=在这里自己写
+thing.items.count=条目 {0} 条
+thing.fields.none=（还没有内容）
+msg.label=提示
+footer.focus=当前焦点：{0}
+footer.focus.none=（无）
+sample.injected.title=（合成样例）读书会清单
+sample.injected.need=（合成样例）把通知理成周六要做的清单
+sample.injected.material=（合成样例）本周六下午两点，社区活动室读书会。请自带一本书。名额有限，报名请找主办方。
+sample.injected.item1=时间：周六下午两点（合成样例·第一句）
+sample.injected.item2=要带：一本书（合成样例·第二句）
+sample.injected.item3=名额：原文未写，待主办方确认（合成样例）
+sample.injected.ref=work@1
+sample.injected.rejected=（合成样例）本次变更未受理：编辑仍在，没有被覆盖。
+
+ui.mark.selected=■ 
+ui.mark.unselected=□ 
+identity.localuser.unverified=本机使用者（身份待核，未核）
+save.purpose=保存我自己的记录
+query.purpose=按原变更查询结果
+readback.purpose=回读已确认版
+identity.purpose=核验本家身份
+availability.purpose=核验本机留存载体与可用能力
+lifecycle.purpose=上报视图生命周期
+pick.purpose=选择一份获准材料
+err.startup.copy=启动失败：读不到双端共用文案文件。技术细节：{0}
+conflict.current.empty=（C 侧当前版没有内容）
+thing.new.untitled=（未命名的事）
+status.source.self=来源：本窗口草稿
+attempt.query.hint=结果未核的变更可以按原变更查询；不重投、不改标识。
+call.field.in=入
+call.field.out=回
+call.field.err=错
+
+footer.log=运行留痕：{0}（已记 {1} 条）
+footer.missing.copy=文案缺键 {0} 个：{1}
+status.source.readback=来源：C 回读
+thing.item.row=第 {0} 条
+nav.current=当前视图：{0}
+debug.mode.current=当前注入：{0}
+conflict.mine.dump=标题：{0}\n想做什么：{1}\n获准文字：{2}\n条目 {3} 条：\n{4}
+conflict.current.dump=标题：{0}\n想做什么：{1}\n获准文字：{2}\n条目 {3} 条：\n{4}
+dump.item=· {0}｜出处：{1}
+dump.item.nonote=（无出处）
+stash.dump=来自变更 {0}。\n标题：{1}\n想做什么：{2}\n获准文字：{3}\n条目 {4} 条：\n{5}
+
+state.notconnected=未接
+state.reported=已报告
+outcome.notfound=查不到结果
+outcome.found=查到结果
+outcome.read=已回读
+outcome.identity.unverified=身份待核
+outcome.identity.none=没有居民
+outcome.identity.verified=身份已核
+outcome.reported=已报告
+outcome.picked=已选中
+outcome.cancelled=已取消
+outcome.ack=已收到
+pick.result.cancelled=已取消选择：没有选中材料，也没有把任何文件交给居民或工具。
+conflict.stash.label.other=刚被换下的内容（未保存，可取回）
+call.point.save=A→C 保存
+call.point.query=A→C 按原变更查询
+call.point.readback=A→C 回读已确认版
+call.point.identity=A→C 身份核验
+call.point.lifecycle=A→F 视图生命周期
+call.point.availability=A→F 可用性
+call.point.pick=A→F 系统选材

@@ -1,0 +1,524 @@
+{
+  "$defs": {
+    "Commitment": {
+      "additionalProperties": false,
+      "properties": {
+        "commitment_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Commitment Id",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "due_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due At"
+        },
+        "goal_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Goal Id",
+          "type": "string"
+        },
+        "promised_to": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Promised To",
+          "type": "string"
+        },
+        "status": {
+          "default": "active",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Status",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commitment_id",
+        "goal_id",
+        "subject_id",
+        "promised_to",
+        "description"
+      ],
+      "title": "Commitment",
+      "type": "object"
+    },
+    "Goal": {
+      "additionalProperties": false,
+      "properties": {
+        "child_goal_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Child Goal Ids",
+          "type": "array"
+        },
+        "commitment": {
+          "default": false,
+          "title": "Commitment",
+          "type": "boolean"
+        },
+        "commitment_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Commitment Ids",
+          "type": "array"
+        },
+        "content": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "due_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due At"
+        },
+        "end_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End At"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "goal_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Goal Id",
+          "type": "string"
+        },
+        "next_review_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Review At"
+        },
+        "parent_goal_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Goal Id"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period"
+        },
+        "priority": {
+          "default": 50,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "reason": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "related_experience_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Related Experience Ids",
+          "type": "array"
+        },
+        "related_question_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Related Question Ids",
+          "type": "array"
+        },
+        "source": {
+          "$ref": "#/$defs/GoalSource"
+        },
+        "start_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start At"
+        },
+        "status": {
+          "$ref": "#/$defs/GoalStatus"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "value_refs": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Value Refs",
+          "type": "array"
+        },
+        "version": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "goal_id",
+        "subject_id",
+        "source",
+        "content",
+        "reason",
+        "value_refs",
+        "status",
+        "created_at"
+      ],
+      "title": "Goal",
+      "type": "object"
+    },
+    "GoalSource": {
+      "enum": [
+        "self_initiated",
+        "user_delegated",
+        "co_created",
+        "institutional_commitment"
+      ],
+      "title": "GoalSource",
+      "type": "string"
+    },
+    "GoalStatus": {
+      "enum": [
+        "considering",
+        "in_progress",
+        "waiting_external",
+        "blocked",
+        "paused",
+        "completed",
+        "abandoned"
+      ],
+      "title": "GoalStatus",
+      "type": "string"
+    },
+    "GoalTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "changed_at": {
+          "format": "date-time",
+          "title": "Changed At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "from_status": {
+          "$ref": "#/$defs/GoalStatus"
+        },
+        "goal_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Goal Id",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "to_status": {
+          "$ref": "#/$defs/GoalStatus"
+        },
+        "transition_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Transition Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transition_id",
+        "goal_id",
+        "from_status",
+        "to_status",
+        "changed_at",
+        "reason"
+      ],
+      "title": "GoalTransition",
+      "type": "object"
+    },
+    "GoalVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "goal_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Goal Id",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/GoalStatus"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "goal_id",
+        "version",
+        "recorded_at",
+        "status",
+        "content",
+        "reason"
+      ],
+      "title": "GoalVersion",
+      "type": "object"
+    },
+    "SelfInitiatedQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "origin_experience_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Origin Experience Ids",
+          "type": "array"
+        },
+        "origin_goal_ids": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Origin Goal Ids",
+          "type": "array"
+        },
+        "question": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "question_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Question Id",
+          "type": "string"
+        },
+        "status": {
+          "default": "open",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Status",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question_id",
+        "subject_id",
+        "question",
+        "origin_goal_ids",
+        "created_at"
+      ],
+      "title": "SelfInitiatedQuestion",
+      "type": "object"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/goals.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/Commitment"
+    },
+    {
+      "$ref": "#/$defs/Goal"
+    },
+    {
+      "$ref": "#/$defs/GoalTransition"
+    },
+    {
+      "$ref": "#/$defs/GoalVersion"
+    },
+    {
+      "$ref": "#/$defs/SelfInitiatedQuestion"
+    }
+  ],
+  "description": "目标版本、状态转换、承诺与自我发起问题",
+  "title": "Huiji contract / goals",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "goals",
+  "x-huiji-model-names": [
+    "Commitment",
+    "Goal",
+    "GoalTransition",
+    "GoalVersion",
+    "SelfInitiatedQuestion"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {}
+}

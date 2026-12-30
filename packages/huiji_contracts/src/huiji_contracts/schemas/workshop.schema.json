@@ -1,0 +1,310 @@
+{
+  "$defs": {
+    "Comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "affected_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Affected Refs",
+          "type": "array"
+        },
+        "baseline_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Baseline Ref",
+          "type": "string"
+        },
+        "comparison_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Comparison Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "diff_summary": {
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Diff Summary",
+          "type": "array"
+        },
+        "draft_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Draft Ref",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "comparison_id",
+        "subject_id",
+        "baseline_ref",
+        "draft_ref",
+        "created_at",
+        "diff_summary"
+      ],
+      "title": "Comparison",
+      "type": "object"
+    },
+    "DraftBranch": {
+      "additionalProperties": false,
+      "properties": {
+        "applies_to_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Applies To Ref"
+        },
+        "base_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Base Ref",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "created_by": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Created By",
+          "type": "string"
+        },
+        "draft_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Draft Id",
+          "type": "string"
+        },
+        "field_path": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Field Path",
+          "type": "string"
+        },
+        "new_value": {
+          "title": "New Value"
+        },
+        "reason": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/DraftStatus",
+          "default": "draft"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "draft_id",
+        "base_ref",
+        "subject_id",
+        "created_by",
+        "field_path",
+        "new_value",
+        "reason",
+        "created_at"
+      ],
+      "title": "DraftBranch",
+      "type": "object"
+    },
+    "DraftStatus": {
+      "enum": [
+        "draft",
+        "submitted_for_review",
+        "applied",
+        "discarded",
+        "reverted"
+      ],
+      "title": "DraftStatus",
+      "type": "string"
+    },
+    "Restoration": {
+      "additionalProperties": false,
+      "properties": {
+        "creates_new_version": {
+          "default": true,
+          "title": "Creates New Version",
+          "type": "boolean"
+        },
+        "from_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "From Ref",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "restoration_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Restoration Id",
+          "type": "string"
+        },
+        "restored_at": {
+          "format": "date-time",
+          "title": "Restored At",
+          "type": "string"
+        },
+        "restored_to_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Restored To Ref",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "restoration_id",
+        "subject_id",
+        "restored_to_ref",
+        "from_ref",
+        "restored_at",
+        "reason"
+      ],
+      "title": "Restoration",
+      "type": "object"
+    },
+    "WorkshopContribution": {
+      "additionalProperties": false,
+      "properties": {
+        "attributed_at": {
+          "format": "date-time",
+          "title": "Attributed At",
+          "type": "string"
+        },
+        "contribution_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Contribution Id",
+          "type": "string"
+        },
+        "contribution_kind": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Contribution Kind",
+          "type": "string"
+        },
+        "contributor": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Contributor",
+          "type": "string"
+        },
+        "draft_or_run_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Draft Or Run Ref",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 50000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "contribution_id",
+        "contributor",
+        "draft_or_run_ref",
+        "contribution_kind",
+        "attributed_at"
+      ],
+      "title": "WorkshopContribution",
+      "type": "object"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/workshop.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/Comparison"
+    },
+    {
+      "$ref": "#/$defs/DraftBranch"
+    },
+    {
+      "$ref": "#/$defs/Restoration"
+    },
+    {
+      "$ref": "#/$defs/WorkshopContribution"
+    }
+  ],
+  "description": "草稿分支、比较、恢复与贡献",
+  "title": "Huiji contract / workshop",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "workshop",
+  "x-huiji-model-names": [
+    "Comparison",
+    "DraftBranch",
+    "Restoration",
+    "WorkshopContribution"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {}
+}

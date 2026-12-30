@@ -1,0 +1,823 @@
+{
+  "$defs": {
+    "CognitiveStatus": {
+      "enum": [
+        "observed",
+        "inferred",
+        "guessed",
+        "interpretation",
+        "decided",
+        "verified_knowledge"
+      ],
+      "title": "CognitiveStatus",
+      "type": "string"
+    },
+    "Contribution": {
+      "additionalProperties": false,
+      "properties": {
+        "contribution_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Contribution Id",
+          "type": "string"
+        },
+        "contributor": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Contributor",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "target_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Target Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contribution_id",
+        "contributor",
+        "target_ref",
+        "role",
+        "description",
+        "recorded_at"
+      ],
+      "title": "Contribution",
+      "type": "object"
+    },
+    "DatasetSlice": {
+      "additionalProperties": false,
+      "properties": {
+        "captured_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Captured From"
+        },
+        "captured_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Captured To"
+        },
+        "dataset_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Dataset Ref",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "slice_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Slice Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slice_id",
+        "dataset_ref",
+        "digest"
+      ],
+      "title": "DatasetSlice",
+      "type": "object"
+    },
+    "Experiment": {
+      "additionalProperties": false,
+      "properties": {
+        "experiment_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "preregistration_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Preregistration Id",
+          "type": "string"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Started At"
+        },
+        "status": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "preregistration_id",
+        "title",
+        "status"
+      ],
+      "title": "Experiment",
+      "type": "object"
+    },
+    "ExperimentRun": {
+      "additionalProperties": false,
+      "properties": {
+        "code_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Code Version",
+          "type": "string"
+        },
+        "environment_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Environment Ref",
+          "type": "string"
+        },
+        "experiment_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "failed_reason": {
+          "anyOf": [
+            {
+              "maxLength": 50000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failed Reason"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "inputs_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Inputs Digest",
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/RunMode"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outcome"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Parameters",
+          "type": "object"
+        },
+        "random_seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Random Seed"
+        },
+        "run_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "experiment_id",
+        "mode",
+        "code_version",
+        "environment_ref",
+        "inputs_digest",
+        "started_at"
+      ],
+      "title": "ExperimentRun",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "epistemic_status": {
+          "$ref": "#/$defs/CognitiveStatus"
+        },
+        "finding_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "question_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Question Id",
+          "type": "string"
+        },
+        "run_ids": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Run Ids",
+          "type": "array"
+        },
+        "statement": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding_id",
+        "question_id",
+        "run_ids",
+        "statement",
+        "epistemic_status",
+        "created_at"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Hypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "competes_with": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Competes With",
+          "type": "array"
+        },
+        "epistemic_status": {
+          "$ref": "#/$defs/CognitiveStatus",
+          "default": "guessed"
+        },
+        "hypothesis_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Hypothesis Id",
+          "type": "string"
+        },
+        "prediction": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Prediction",
+          "type": "string"
+        },
+        "question_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Question Id",
+          "type": "string"
+        },
+        "statement": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "status": {
+          "default": "proposed",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hypothesis_id",
+        "question_id",
+        "statement",
+        "prediction"
+      ],
+      "title": "Hypothesis",
+      "type": "object"
+    },
+    "Preregistration": {
+      "additionalProperties": false,
+      "properties": {
+        "deviation_of": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deviation Of"
+        },
+        "frozen_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frozen At"
+        },
+        "hypothesis_ids": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Hypothesis Ids",
+          "type": "array"
+        },
+        "planned_analyses": {
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Planned Analyses",
+          "type": "array"
+        },
+        "preregistration_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Preregistration Id",
+          "type": "string"
+        },
+        "question_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Question Id",
+          "type": "string"
+        },
+        "reason_for_change": {
+          "anyOf": [
+            {
+              "maxLength": 50000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason For Change"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/PreregistrationStatus"
+        },
+        "stopping_rule": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Stopping Rule",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "preregistration_id",
+        "question_id",
+        "version",
+        "status",
+        "hypothesis_ids",
+        "planned_analyses",
+        "stopping_rule",
+        "recorded_at"
+      ],
+      "title": "Preregistration",
+      "type": "object"
+    },
+    "PreregistrationStatus": {
+      "enum": [
+        "draft",
+        "frozen",
+        "amended_after_start",
+        "withdrawn"
+      ],
+      "title": "PreregistrationStatus",
+      "type": "string"
+    },
+    "QuestionStatus": {
+      "enum": [
+        "open",
+        "active",
+        "answered_tentatively",
+        "closed",
+        "withdrawn"
+      ],
+      "title": "QuestionStatus",
+      "type": "string"
+    },
+    "ReproductionPack": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_digests": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Artifact Digests",
+          "type": "array"
+        },
+        "code_license": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Code License",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "data_license": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Data License",
+          "type": "string"
+        },
+        "dataset_digests": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Dataset Digests",
+          "type": "array"
+        },
+        "environment_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Environment Ref",
+          "type": "string"
+        },
+        "finding_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "outcome": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Outcome",
+          "type": "string"
+        },
+        "pack_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Pack Id",
+          "type": "string"
+        },
+        "procedure_ref": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Procedure Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pack_id",
+        "finding_id",
+        "artifact_digests",
+        "environment_ref",
+        "procedure_ref",
+        "code_license",
+        "data_license",
+        "outcome",
+        "created_at"
+      ],
+      "title": "ReproductionPack",
+      "type": "object"
+    },
+    "ResearchQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "anyOf": [
+            {
+              "maxLength": 50000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Background"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "owner": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Owner",
+          "type": "string"
+        },
+        "question": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "question_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Question Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/QuestionStatus"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question_id",
+        "subject_id",
+        "owner",
+        "question",
+        "status",
+        "created_at"
+      ],
+      "title": "ResearchQuestion",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "notes": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Notes",
+          "type": "string"
+        },
+        "review_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Review Id",
+          "type": "string"
+        },
+        "reviewer": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "submitted_at": {
+          "format": "date-time",
+          "title": "Submitted At",
+          "type": "string"
+        },
+        "target_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Target Ref",
+          "type": "string"
+        },
+        "verdict": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "review_id",
+        "target_ref",
+        "reviewer",
+        "role",
+        "verdict",
+        "notes",
+        "submitted_at"
+      ],
+      "title": "Review",
+      "type": "object"
+    },
+    "RunMode": {
+      "enum": [
+        "record_replay",
+        "recompute",
+        "new_run"
+      ],
+      "title": "RunMode",
+      "type": "string"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/research.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/Contribution"
+    },
+    {
+      "$ref": "#/$defs/DatasetSlice"
+    },
+    {
+      "$ref": "#/$defs/Experiment"
+    },
+    {
+      "$ref": "#/$defs/ExperimentRun"
+    },
+    {
+      "$ref": "#/$defs/Finding"
+    },
+    {
+      "$ref": "#/$defs/Hypothesis"
+    },
+    {
+      "$ref": "#/$defs/Preregistration"
+    },
+    {
+      "$ref": "#/$defs/ReproductionPack"
+    },
+    {
+      "$ref": "#/$defs/ResearchQuestion"
+    },
+    {
+      "$ref": "#/$defs/Review"
+    }
+  ],
+  "description": "问题、假说、预注册、实验、运行、切点、发现、复现、评审与贡献",
+  "title": "Huiji contract / research",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "research",
+  "x-huiji-model-names": [
+    "Contribution",
+    "DatasetSlice",
+    "Experiment",
+    "ExperimentRun",
+    "Finding",
+    "Hypothesis",
+    "Preregistration",
+    "ReproductionPack",
+    "ResearchQuestion",
+    "Review"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {
+    "research.Preregistration": {
+      "freeze_requires_time": "status=frozen 必须有 frozen_at"
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "$defs": {
+    "AggregatedState": {
+      "additionalProperties": false,
+      "properties": {
+        "computed_at": {
+          "format": "date-time",
+          "title": "Computed At",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "policy_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "severity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Severity",
+          "type": "number"
+        },
+        "source_sample_ids": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Sample Ids",
+          "type": "array"
+        },
+        "state_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "State Id",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "window_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "Window Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "state_id",
+        "subject_id",
+        "computed_at",
+        "label",
+        "severity",
+        "window_seconds",
+        "source_sample_ids",
+        "policy_version"
+      ],
+      "title": "AggregatedState",
+      "type": "object"
+    },
+    "SampleLayer": {
+      "enum": [
+        "raw_measurement",
+        "aggregated_state",
+        "self_report"
+      ],
+      "title": "SampleLayer",
+      "type": "string"
+    },
+    "SelfReport": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "report_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Report Id",
+          "type": "string"
+        },
+        "reported_at": {
+          "format": "date-time",
+          "title": "Reported At",
+          "type": "string"
+        },
+        "source": {
+          "default": "self_report",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "verified_as_fact": {
+          "default": false,
+          "title": "Verified As Fact",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "report_id",
+        "subject_id",
+        "content",
+        "reported_at"
+      ],
+      "title": "SelfReport",
+      "type": "object"
+    },
+    "TelemetrySample": {
+      "additionalProperties": false,
+      "properties": {
+        "layer": {
+          "$ref": "#/$defs/SampleLayer",
+          "default": "raw_measurement"
+        },
+        "metric": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "sample_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Sample Id",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "unit": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "sample_id",
+        "subject_id",
+        "metric",
+        "value",
+        "unit",
+        "observed_at",
+        "source"
+      ],
+      "title": "TelemetrySample",
+      "type": "object"
+    },
+    "ThresholdEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "action_hint": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Action Hint",
+          "type": "string"
+        },
+        "crossed_at": {
+          "format": "date-time",
+          "title": "Crossed At",
+          "type": "string"
+        },
+        "policy_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "state_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "State Id",
+          "type": "string"
+        },
+        "threshold_event_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Threshold Event Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "threshold_event_id",
+        "state_id",
+        "crossed_at",
+        "policy_version",
+        "action_hint"
+      ],
+      "title": "ThresholdEvent",
+      "type": "object"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/interoception.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/AggregatedState"
+    },
+    {
+      "$ref": "#/$defs/SelfReport"
+    },
+    {
+      "$ref": "#/$defs/TelemetrySample"
+    },
+    {
+      "$ref": "#/$defs/ThresholdEvent"
+    }
+  ],
+  "description": "原始遥测、聚合内部状态、阈值事件与自述",
+  "title": "Huiji contract / interoception",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "interoception",
+  "x-huiji-model-names": [
+    "AggregatedState",
+    "SelfReport",
+    "TelemetrySample",
+    "ThresholdEvent"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {}
+}

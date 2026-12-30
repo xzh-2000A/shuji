@@ -1,0 +1,617 @@
+{
+  "$defs": {
+    "Alert": {
+      "additionalProperties": false,
+      "properties": {
+        "alert_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Alert Id",
+          "type": "string"
+        },
+        "incident_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Incident Ref"
+        },
+        "rule": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Rule",
+          "type": "string"
+        },
+        "status": {
+          "default": "open",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Status",
+          "type": "string"
+        },
+        "triggered_at": {
+          "format": "date-time",
+          "title": "Triggered At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alert_id",
+        "rule",
+        "triggered_at"
+      ],
+      "title": "Alert",
+      "type": "object"
+    },
+    "Backup": {
+      "additionalProperties": false,
+      "properties": {
+        "backup_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Backup Id",
+          "type": "string"
+        },
+        "content_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Digest",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "location_ref": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Location Ref",
+          "type": "string"
+        },
+        "restore_verified_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Restore Verified At"
+        },
+        "scope": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "backup_id",
+        "scope",
+        "location_ref",
+        "content_digest",
+        "created_at"
+      ],
+      "title": "Backup",
+      "type": "object"
+    },
+    "Deployment": {
+      "additionalProperties": false,
+      "properties": {
+        "deployed_at": {
+          "format": "date-time",
+          "title": "Deployed At",
+          "type": "string"
+        },
+        "deployment_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Deployment Id",
+          "type": "string"
+        },
+        "environment": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Environment",
+          "type": "string"
+        },
+        "operator": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Operator",
+          "type": "string"
+        },
+        "release_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Release Ref",
+          "type": "string"
+        },
+        "status": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "deployment_id",
+        "environment",
+        "release_ref",
+        "deployed_at",
+        "status",
+        "operator"
+      ],
+      "title": "Deployment",
+      "type": "object"
+    },
+    "DomainEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Actor",
+          "type": "string"
+        },
+        "causation_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Causation Id"
+        },
+        "consent_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consent Ref"
+        },
+        "correlation_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Correlation Id"
+        },
+        "event_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_type": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Event Type",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "payload_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Payload Digest",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "huiji.contract/1",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "subject_id",
+        "actor",
+        "source",
+        "occurred_at",
+        "recorded_at",
+        "idempotency_key",
+        "purpose",
+        "payload",
+        "payload_digest"
+      ],
+      "title": "DomainEvent",
+      "type": "object"
+    },
+    "Incident": {
+      "additionalProperties": false,
+      "properties": {
+        "closed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Closed At"
+        },
+        "incident_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "opened_at": {
+          "format": "date-time",
+          "title": "Opened At",
+          "type": "string"
+        },
+        "severity": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Severity",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "incident_id",
+        "opened_at",
+        "severity",
+        "summary"
+      ],
+      "title": "Incident",
+      "type": "object"
+    },
+    "Migration": {
+      "additionalProperties": false,
+      "properties": {
+        "applied_at": {
+          "format": "date-time",
+          "title": "Applied At",
+          "type": "string"
+        },
+        "database_ref": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Database Ref",
+          "type": "string"
+        },
+        "migration_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Migration Id",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "rollback_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rollback Ref"
+        },
+        "success": {
+          "title": "Success",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "migration_id",
+        "database_ref",
+        "revision",
+        "applied_at",
+        "success"
+      ],
+      "title": "Migration",
+      "type": "object"
+    },
+    "OutboxRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "available_at": {
+          "format": "date-time",
+          "title": "Available At",
+          "type": "string"
+        },
+        "delivery_attempts": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Delivery Attempts",
+          "type": "integer"
+        },
+        "event_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "outbox_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Outbox Id",
+          "type": "string"
+        },
+        "topic": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Topic",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outbox_id",
+        "event_id",
+        "topic",
+        "available_at"
+      ],
+      "title": "OutboxRecord",
+      "type": "object"
+    },
+    "ProjectionCheckpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "applied_at": {
+          "format": "date-time",
+          "title": "Applied At",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_seq": {
+          "minimum": 0,
+          "title": "Event Seq",
+          "type": "integer"
+        },
+        "projection": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Projection",
+          "type": "string"
+        },
+        "rebuilt_from": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rebuilt From"
+        }
+      },
+      "required": [
+        "projection",
+        "event_id",
+        "event_seq",
+        "applied_at"
+      ],
+      "title": "ProjectionCheckpoint",
+      "type": "object"
+    },
+    "RawEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "idempotency_key": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "raw_event_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Raw Event Id",
+          "type": "string"
+        },
+        "raw_payload_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Raw Payload Digest",
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "source_event_id": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Event Id"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "raw_event_id",
+        "source",
+        "subject_id",
+        "received_at",
+        "raw_payload_digest",
+        "idempotency_key"
+      ],
+      "title": "RawEvent",
+      "type": "object"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/events.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/Alert"
+    },
+    {
+      "$ref": "#/$defs/Backup"
+    },
+    {
+      "$ref": "#/$defs/Deployment"
+    },
+    {
+      "$ref": "#/$defs/DomainEvent"
+    },
+    {
+      "$ref": "#/$defs/Incident"
+    },
+    {
+      "$ref": "#/$defs/Migration"
+    },
+    {
+      "$ref": "#/$defs/OutboxRecord"
+    },
+    {
+      "$ref": "#/$defs/ProjectionCheckpoint"
+    },
+    {
+      "$ref": "#/$defs/RawEvent"
+    }
+  ],
+  "description": "领域事件信封、原始事件、outbox、投影检查点与平台审计",
+  "title": "Huiji contract / events",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "events",
+  "x-huiji-model-names": [
+    "Alert",
+    "Backup",
+    "Deployment",
+    "DomainEvent",
+    "Incident",
+    "Migration",
+    "OutboxRecord",
+    "ProjectionCheckpoint",
+    "RawEvent"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {
+    "events.DomainEvent": {
+      "payload_digest": "payload_digest 必须等于 canonical JSON payload 的 SHA-256"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+"""FAtiMA adapter package."""

@@ -1,0 +1,270 @@
+{
+  "$defs": {
+    "ClockSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "calibration_source": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Calibration Source",
+          "type": "string"
+        },
+        "clock_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Clock Id",
+          "type": "string"
+        },
+        "monotonic_ns": {
+          "minimum": 0,
+          "title": "Monotonic Ns",
+          "type": "integer"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "timezone_name": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Timezone Name",
+          "type": "string"
+        },
+        "wall_time_utc": {
+          "format": "date-time",
+          "title": "Wall Time Utc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "clock_id",
+        "subject_id",
+        "wall_time_utc",
+        "monotonic_ns",
+        "timezone_name",
+        "calibration_source"
+      ],
+      "title": "ClockSnapshot",
+      "type": "object"
+    },
+    "EventTimes": {
+      "additionalProperties": false,
+      "properties": {
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "validity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "occurred_at",
+        "recorded_at"
+      ],
+      "title": "EventTimes",
+      "type": "object"
+    },
+    "TimeInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": {
+          "format": "date-time",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "valid_from"
+      ],
+      "title": "TimeInterval",
+      "type": "object"
+    },
+    "Timer": {
+      "additionalProperties": false,
+      "properties": {
+        "clock_domain": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Clock Domain",
+          "type": "string"
+        },
+        "correlation_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Correlation Id"
+        },
+        "due_at": {
+          "format": "date-time",
+          "title": "Due At",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "timer_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Timer Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "timer_id",
+        "subject_id",
+        "purpose",
+        "due_at",
+        "clock_domain"
+      ],
+      "title": "Timer",
+      "type": "object"
+    },
+    "WaitCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "state": {
+          "default": "waiting",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "State",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "wait_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Wait Id",
+          "type": "string"
+        },
+        "wake_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wake At"
+        },
+        "wake_on_event_types": {
+          "default": [],
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Wake On Event Types",
+          "type": "array"
+        }
+      },
+      "required": [
+        "wait_id",
+        "subject_id",
+        "reason"
+      ],
+      "title": "WaitCondition",
+      "type": "object"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/clock.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/ClockSnapshot"
+    },
+    {
+      "$ref": "#/$defs/EventTimes"
+    },
+    {
+      "$ref": "#/$defs/TimeInterval"
+    },
+    {
+      "$ref": "#/$defs/Timer"
+    },
+    {
+      "$ref": "#/$defs/WaitCondition"
+    }
+  ],
+  "description": "时间区间、时钟快照、计时器与等待条件",
+  "title": "Huiji contract / clock",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "clock",
+  "x-huiji-model-names": [
+    "ClockSnapshot",
+    "EventTimes",
+    "TimeInterval",
+    "Timer",
+    "WaitCondition"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {
+    "clock.TimeInterval": {
+      "ordered": "valid_to 不得早于 valid_from"
+    }
+  }
+}

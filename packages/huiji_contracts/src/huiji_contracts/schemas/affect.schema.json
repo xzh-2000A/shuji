@@ -1,0 +1,328 @@
+{
+  "$defs": {
+    "AffectState": {
+      "additionalProperties": false,
+      "properties": {
+        "computed_at": {
+          "format": "date-time",
+          "title": "Computed At",
+          "type": "string"
+        },
+        "decay_notice": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Decay Notice",
+          "type": "string"
+        },
+        "derived_from_appraisal_ids": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Derived From Appraisal Ids",
+          "type": "array"
+        },
+        "evidence_boundary": {
+          "const": "functional_affect_signal_not_subjective_proof",
+          "default": "functional_affect_signal_not_subjective_proof",
+          "title": "Evidence Boundary",
+          "type": "string"
+        },
+        "intensity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Intensity",
+          "type": "number"
+        },
+        "label": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "state_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "State Id",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state_id",
+        "subject_id",
+        "label",
+        "intensity",
+        "computed_at",
+        "derived_from_appraisal_ids",
+        "decay_notice"
+      ],
+      "title": "AffectState",
+      "type": "object"
+    },
+    "Appraisal": {
+      "additionalProperties": false,
+      "properties": {
+        "agency": {
+          "$ref": "#/$defs/AppraisalAgency",
+          "default": "unknown"
+        },
+        "appraisal_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Appraisal Id",
+          "type": "string"
+        },
+        "belief_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Belief Refs",
+          "type": "array"
+        },
+        "decay_rate_per_hour": {
+          "minimum": 0.0,
+          "title": "Decay Rate Per Hour",
+          "type": "number"
+        },
+        "desirability": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": -1.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Desirability"
+        },
+        "event_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Event Ref",
+          "type": "string"
+        },
+        "goal_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Goal Refs",
+          "type": "array"
+        },
+        "intensity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Intensity",
+          "type": "number"
+        },
+        "likelihood": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Likelihood"
+        },
+        "model_name": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Model Version",
+          "type": "string"
+        },
+        "norm_compatibility": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": -1.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Norm Compatibility"
+        },
+        "novelty": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Novelty"
+        },
+        "reason": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "standard_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Standard Refs",
+          "type": "array"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appraisal_id",
+        "subject_id",
+        "event_ref",
+        "intensity",
+        "decay_rate_per_hour",
+        "recorded_at",
+        "model_name",
+        "model_version",
+        "reason"
+      ],
+      "title": "Appraisal",
+      "type": "object"
+    },
+    "AppraisalAgency": {
+      "enum": [
+        "self",
+        "other",
+        "circumstance",
+        "unknown"
+      ],
+      "title": "AppraisalAgency",
+      "type": "string"
+    },
+    "DecayRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "computed_at": {
+          "format": "date-time",
+          "title": "Computed At",
+          "type": "string"
+        },
+        "decay_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Decay Id",
+          "type": "string"
+        },
+        "from_intensity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "From Intensity",
+          "type": "number"
+        },
+        "model_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Model Version",
+          "type": "string"
+        },
+        "state_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "State Id",
+          "type": "string"
+        },
+        "to_intensity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "To Intensity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "decay_id",
+        "state_id",
+        "from_intensity",
+        "to_intensity",
+        "computed_at",
+        "model_version"
+      ],
+      "title": "DecayRecord",
+      "type": "object"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/affect.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/AffectState"
+    },
+    {
+      "$ref": "#/$defs/Appraisal"
+    },
+    {
+      "$ref": "#/$defs/DecayRecord"
+    }
+  ],
+  "description": "FAtiMA/OCC 类评价字段、功能情感状态与衰减记录",
+  "title": "Huiji contract / affect",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "affect",
+  "x-huiji-model-names": [
+    "AffectState",
+    "Appraisal",
+    "DecayRecord"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {
+    "affect.Appraisal": {
+      "intensity_bounds": "强度为 0..1 的有限数"
+    }
+  }
+}

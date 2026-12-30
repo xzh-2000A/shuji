@@ -1,0 +1,11 @@
+{
+  "name": "huiji-g0-jspsych-strict-probe",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated synthetic G0 strict probe for jsPsych 8.5.0; no participant data.",
+  "dependencies": {
+    "@jspsych/plugin-html-keyboard-response": "2.2.0",
+    "jspsych": "8.5.0"
+  }
+}

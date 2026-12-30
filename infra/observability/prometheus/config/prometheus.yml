@@ -1,0 +1,29 @@
+# 《枢机》L6 指标抓取配置（Prometheus 3.17.0）。
+# 抓取对象全部是本机真实运行的正式栈进程；不含 Alertmanager（G0 裁定未含该组件，见 docs/06）。
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    subject_id: self:huiji
+
+scrape_configs:
+  - job_name: huiji-gateway
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["127.0.0.1:8785"]
+
+  - job_name: otel-collector
+    static_configs:
+      - targets: ["127.0.0.1:8888"]
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["127.0.0.1:9090"]
+
+  - job_name: loki
+    static_configs:
+      - targets: ["127.0.0.1:3100"]
+
+  - job_name: tempo
+    static_configs:
+      - targets: ["127.0.0.1:3200"]

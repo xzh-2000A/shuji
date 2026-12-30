@@ -1,0 +1,683 @@
+{
+  "$defs": {
+    "ActionAttempt": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Adapter",
+          "type": "string"
+        },
+        "adapter_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "attempt_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "authorization_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Authorization Ref",
+          "type": "string"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "idempotency_supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Idempotency Supported"
+        },
+        "intent_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Intent Id",
+          "type": "string"
+        },
+        "retry_of": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retry Of"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ExecutionStatus"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "intent_id",
+        "subject_id",
+        "status",
+        "started_at",
+        "adapter",
+        "adapter_version",
+        "authorization_ref"
+      ],
+      "title": "ActionAttempt",
+      "type": "object"
+    },
+    "ActionIntent": {
+      "additionalProperties": false,
+      "properties": {
+        "action_type": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Action Type",
+          "type": "string"
+        },
+        "consent_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consent Ref"
+        },
+        "decision_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "intent_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Intent Id",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Parameters",
+          "type": "object"
+        },
+        "purpose": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "requested_at": {
+          "format": "date-time",
+          "title": "Requested At",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "intent_id",
+        "subject_id",
+        "purpose",
+        "action_type",
+        "target",
+        "idempotency_key",
+        "requested_at",
+        "decision_id"
+      ],
+      "title": "ActionIntent",
+      "type": "object"
+    },
+    "AuthorizationDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "authorization_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Authorization Id",
+          "type": "string"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "decided_at": {
+          "format": "date-time",
+          "title": "Decided At",
+          "type": "string"
+        },
+        "effect": {
+          "$ref": "#/$defs/AuthorizationEffect"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        },
+        "intent_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Intent Id",
+          "type": "string"
+        },
+        "policy_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "authorization_id",
+        "intent_id",
+        "subject_id",
+        "effect",
+        "reasons",
+        "policy_version",
+        "decided_at"
+      ],
+      "title": "AuthorizationDecision",
+      "type": "object"
+    },
+    "AuthorizationEffect": {
+      "enum": [
+        "allow",
+        "deny",
+        "require_confirmation"
+      ],
+      "title": "AuthorizationEffect",
+      "type": "string"
+    },
+    "ExecutionStatus": {
+      "enum": [
+        "planned",
+        "authorized",
+        "denied",
+        "in_progress",
+        "succeeded",
+        "partial_success",
+        "failed",
+        "cancelled",
+        "unknown"
+      ],
+      "title": "ExecutionStatus",
+      "type": "string"
+    },
+    "PolicyDecision": {
+      "additionalProperties": false,
+      "description": "授权策略的正式决定；与 AuthorizationDecision 同字段，保留方案实体名。",
+      "properties": {
+        "authorization_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Authorization Id",
+          "type": "string"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "decided_at": {
+          "format": "date-time",
+          "title": "Decided At",
+          "type": "string"
+        },
+        "effect": {
+          "$ref": "#/$defs/AuthorizationEffect"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        },
+        "intent_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Intent Id",
+          "type": "string"
+        },
+        "policy_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "authorization_id",
+        "intent_id",
+        "subject_id",
+        "effect",
+        "reasons",
+        "policy_version",
+        "decided_at"
+      ],
+      "title": "PolicyDecision",
+      "type": "object"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "intent_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Intent Id",
+          "type": "string"
+        },
+        "raw_payload_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Payload Digest"
+        },
+        "raw_status": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Raw Status",
+          "type": "string"
+        },
+        "receipt_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Receipt Id",
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "stage": {
+          "$ref": "#/$defs/ReceiptStage"
+        }
+      },
+      "required": [
+        "receipt_id",
+        "attempt_id",
+        "intent_id",
+        "stage",
+        "received_at",
+        "source",
+        "raw_status"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    },
+    "ReceiptStage": {
+      "enum": [
+        "submitted",
+        "delivered",
+        "executed",
+        "partial_success",
+        "failed",
+        "cancelled",
+        "unknown"
+      ],
+      "title": "ReceiptStage",
+      "type": "string"
+    },
+    "Reconciliation": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "intent_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Intent Id",
+          "type": "string"
+        },
+        "notes": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Notes",
+          "type": "string"
+        },
+        "readback_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Readback Id"
+        },
+        "reconciled_at": {
+          "format": "date-time",
+          "title": "Reconciled At",
+          "type": "string"
+        },
+        "reconciliation_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Reconciliation Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ReconciliationStatus"
+        }
+      },
+      "required": [
+        "reconciliation_id",
+        "attempt_id",
+        "intent_id",
+        "status",
+        "reconciled_at",
+        "notes"
+      ],
+      "title": "Reconciliation",
+      "type": "object"
+    },
+    "ReconciliationStatus": {
+      "enum": [
+        "matched",
+        "partial",
+        "failed",
+        "cancelled",
+        "unknown"
+      ],
+      "title": "ReconciliationStatus",
+      "type": "string"
+    },
+    "WorldReadback": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "differences": {
+          "default": [],
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Differences",
+          "type": "array"
+        },
+        "intent_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Intent Id",
+          "type": "string"
+        },
+        "matched": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Matched"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "observed_state": {
+          "additionalProperties": true,
+          "default": {},
+          "title": "Observed State",
+          "type": "object"
+        },
+        "observer": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Observer",
+          "type": "string"
+        },
+        "readback_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Readback Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "readback_id",
+        "attempt_id",
+        "intent_id",
+        "observed_at",
+        "observer",
+        "matched"
+      ],
+      "title": "WorldReadback",
+      "type": "object"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/action.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/ActionAttempt"
+    },
+    {
+      "$ref": "#/$defs/ActionIntent"
+    },
+    {
+      "$ref": "#/$defs/AuthorizationDecision"
+    },
+    {
+      "$ref": "#/$defs/PolicyDecision"
+    },
+    {
+      "$ref": "#/$defs/Receipt"
+    },
+    {
+      "$ref": "#/$defs/Reconciliation"
+    },
+    {
+      "$ref": "#/$defs/WorldReadback"
+    }
+  ],
+  "description": "行动意图、策略决定、尝试、回执、世界回读与对账",
+  "title": "Huiji contract / action",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "action",
+  "x-huiji-model-names": [
+    "ActionAttempt",
+    "ActionIntent",
+    "AuthorizationDecision",
+    "PolicyDecision",
+    "Receipt",
+    "Reconciliation",
+    "WorldReadback"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {
+    "action.ActionAttempt": {
+      "safe_to_auto_retry": "未知结果不自动重试；只有已知失败等安全条件才允许"
+    },
+    "action.Reconciliation": {
+      "known_outcomes_need_readback": "确认成功/失败/部分成功须有回读；回执不等于世界改变"
+    },
+    "action.WorldReadback": {
+      "differences_when_mismatch": "matched=false 必须列出差异"
+    }
+  }
+}

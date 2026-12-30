@@ -1,0 +1,48 @@
+# 《枢机》L6 日志聚合配置（Loki 3.7.11，单进程本地文件系统后端）。
+# 数据目录由 scripts/runtime.py 经 HUIJI_OBS_DATA 注入（-config.expand-env=true）。
+#
+# 实测（2026-12-26）：YAML 里的键名是 distributor.otlp_config（不是 distributor.otlp），
+# 官方 CLI flag 才是 -distributor.otlp.default_resource_attributes_as_index_labels。
+auth_enabled: false
+
+server:
+  # 只监听本机回环：默认 `::` 会把本地日志暴露到局域网，与 docs/08 §L6 的脱敏边界相悖。
+  http_listen_address: 127.0.0.1
+  http_listen_port: 3100
+  grpc_listen_address: 127.0.0.1
+  grpc_listen_port: 9096
+  log_level: info
+
+common:
+  instance_addr: 127.0.0.1
+  path_prefix: ${HUIJI_OBS_DATA}/loki
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+  storage:
+    filesystem:
+      chunks_directory: ${HUIJI_OBS_DATA}/loki/chunks
+      rules_directory: ${HUIJI_OBS_DATA}/loki/rules
+
+schema_config:
+  configs:
+    - from: 2024-01-01
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+
+limits_config:
+  allow_structured_metadata: true
+  volume_enabled: true
+  retention_period: 24h
+
+# OTLP 日志只把服务名作为索引标签，避免把事件内容变成高基数标签；
+# 其余属性（白名单后的运行事件字段）作为 structured metadata 存储。
+distributor:
+  otlp_config:
+    default_resource_attributes_as_index_labels:
+      - service.name

@@ -1,0 +1,13 @@
+[project]
+name = "huiji-contracts"
+version = "0.1.0"
+description = "完整《枢机》的全范围领域数据契约：身份、目标、时间、内感受、情感、注意、记忆、行动、世界、科研工坊与连续性。只定义值与不变量，不是运行实现或科学证据。"
+requires-python = ">=3.12,<3.15"
+dependencies = ["pydantic>=2.10,<3"]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/huiji_contracts"]

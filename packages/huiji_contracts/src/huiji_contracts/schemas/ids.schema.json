@@ -1,0 +1,422 @@
+{
+  "$defs": {
+    "ConsentGrant": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_actions": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Allowed Actions",
+          "type": "array"
+        },
+        "data_classes": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Data Classes",
+          "type": "array"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        },
+        "grant_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Grant Id",
+          "type": "string"
+        },
+        "granted_at": {
+          "format": "date-time",
+          "title": "Granted At",
+          "type": "string"
+        },
+        "granted_to": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Granted To",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "grant_id",
+        "subject_id",
+        "granted_to",
+        "purpose",
+        "data_classes",
+        "allowed_actions",
+        "granted_at"
+      ],
+      "title": "ConsentGrant",
+      "type": "object"
+    },
+    "IdentityBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "binding_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Binding Id",
+          "type": "string"
+        },
+        "bound_at": {
+          "format": "date-time",
+          "title": "Bound At",
+          "type": "string"
+        },
+        "bound_engine": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Bound Engine",
+          "type": "string"
+        },
+        "boundary": {
+          "default": "模型、进程、工作区或数据库不改变主体归属，换模型不等于换枢机",
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Boundary",
+          "type": "string"
+        },
+        "continuity_snapshot_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Continuity Snapshot Ref"
+        },
+        "process_ref": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Process Ref"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        },
+        "workspace_ref": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workspace Ref"
+        }
+      },
+      "required": [
+        "binding_id",
+        "subject_id",
+        "bound_engine",
+        "bound_at"
+      ],
+      "title": "IdentityBinding",
+      "type": "object"
+    },
+    "RepresentationBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_representatives": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+            "type": "string"
+          },
+          "title": "Allowed Representatives",
+          "type": "array"
+        },
+        "boundary_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Boundary Id",
+          "type": "string"
+        },
+        "forbidden_claims": {
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Forbidden Claims",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 50000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "boundary_id",
+        "subject_id",
+        "forbidden_claims",
+        "recorded_at"
+      ],
+      "title": "RepresentationBoundary",
+      "type": "object"
+    },
+    "Revocation": {
+      "additionalProperties": false,
+      "properties": {
+        "affected_downstream_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Affected Downstream Refs",
+          "type": "array"
+        },
+        "grant_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Grant Id",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "revocation_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Revocation Id",
+          "type": "string"
+        },
+        "revoked_at": {
+          "format": "date-time",
+          "title": "Revoked At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "revocation_id",
+        "grant_id",
+        "revoked_at",
+        "reason"
+      ],
+      "title": "Revocation",
+      "type": "object"
+    },
+    "Subject": {
+      "additionalProperties": false,
+      "properties": {
+        "display_name": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "grantor": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grantor"
+        },
+        "identity_anchor": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Identity Anchor"
+        },
+        "kind": {
+          "$ref": "#/$defs/SubjectKind"
+        },
+        "registered_at": {
+          "format": "date-time",
+          "title": "Registered At",
+          "type": "string"
+        },
+        "status": {
+          "default": "registered",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Status",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject_id",
+        "display_name",
+        "kind",
+        "registered_at"
+      ],
+      "title": "Subject",
+      "type": "object"
+    },
+    "SubjectKind": {
+      "enum": [
+        "resident",
+        "human",
+        "institution",
+        "service"
+      ],
+      "title": "SubjectKind",
+      "type": "string"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/ids.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/ConsentGrant"
+    },
+    {
+      "$ref": "#/$defs/IdentityBinding"
+    },
+    {
+      "$ref": "#/$defs/RepresentationBoundary"
+    },
+    {
+      "$ref": "#/$defs/Revocation"
+    },
+    {
+      "$ref": "#/$defs/Subject"
+    }
+  ],
+  "description": "主体、身份绑定、同意授权、撤回与代表边界",
+  "title": "Huiji contract / ids",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "ids",
+  "x-huiji-model-names": [
+    "ConsentGrant",
+    "IdentityBinding",
+    "RepresentationBoundary",
+    "Revocation",
+    "Subject"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {}
+}

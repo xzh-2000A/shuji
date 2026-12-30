@@ -1,0 +1,40 @@
+# 《枢机》L6 追踪后端配置（Tempo 3.1.2，本地文件系统后端）。
+# 数据目录由 scripts/runtime.py 经 HUIJI_OBS_DATA 注入（-config.expand-env=true）。
+#
+# 实测（2026-12-26，Tempo 3.1.2）：顶层没有 ingester / compactor 键
+# （-config.verify 报 "field ingester not found in type app.Config"），
+# 保留期写在 overrides.defaults.compaction.block_retention。
+stream_over_http_enabled: true
+
+server:
+  # 只监听本机回环：默认 `::` 会把本地追踪暴露到局域网，与 docs/08 §L6 的脱敏边界相悖。
+  http_listen_address: 127.0.0.1
+  http_listen_port: 3200
+  grpc_listen_address: 127.0.0.1
+  grpc_listen_port: 9095
+  log_level: info
+
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 127.0.0.1:14317
+        http:
+          endpoint: 127.0.0.1:14318
+
+overrides:
+  defaults:
+    compaction:
+      block_retention: 24h
+
+storage:
+  trace:
+    backend: local
+    wal:
+      path: ${HUIJI_OBS_DATA}/tempo/wal
+    local:
+      path: ${HUIJI_OBS_DATA}/tempo/blocks
+
+usage_report:
+  reporting_enabled: false

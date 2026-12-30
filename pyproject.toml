@@ -1,0 +1,69 @@
+[project]
+name = "huiji-agent"
+version = "0.1.0"
+description = "枢机的枢机工程运行子系统：完整《枢机》（认知构造研究、科学实验、可视化共同工坊）的当前运行基础，基于 LangChain Deep Agents"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "deepagents==0.7.54",
+    "langchain==1.7.1",
+    "langchain-openai==1.8.11",
+    "langgraph==1.3.5",
+    "langgraph-checkpoint-sqlite==3.2.0",
+    "pydantic-settings==2.16.4",
+    "PyYAML==6.0.5",
+    "huiji-contracts",
+    "kafka-python-ng==2.2.3",
+    "mcp==2.4.1",
+    # services/gateway 真实运行的 HTTP 服务栈（此前只存在于 .venv、未声明）
+    "starlette==1.11.2",
+    "uvicorn==0.58.0",
+    # 领域 API 框架：FastAPI 核心（不引 [standard] extras；底层仍为 starlette 1.11.2）。
+    "fastapi==0.169.0",
+    # L6 观测：网关真实指标与 OTLP 追踪（docs/08 §L6）
+    "prometheus-client==0.27.0",
+    "opentelemetry-sdk==1.46.2",
+    "opentelemetry-exporter-otlp-proto-http==1.46.2",
+    "opentelemetry-exporter-prometheus==0.67b2",
+    "opentelemetry-instrumentation-starlette==0.67b2",
+    # 模型库级统一路由（MIT 库级 completion；不启动 litellm proxy、不引专有 enterprise 依赖）。
+    "litellm==1.115.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "SQLAlchemy==2.1.10",
+    "alembic==1.20.1",
+    "psycopg[binary]==3.3.10",
+    "pgserver==0.1.4",
+    "huiji-ledger",
+    "temporalio==1.38.0",
+]
+
+[tool.uv.sources]
+huiji-ledger = { path = "services/ledger", editable = true }
+huiji-contracts = { path = "packages/huiji_contracts", editable = true }
+
+[[tool.uv.index]]
+url = "https://mirrors.cloud.tencent.com/pypi/simple"
+default = true
+
+[project.scripts]
+huiji = "huiji.cli:main"
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "boto3==1.45.7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/huiji"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "services/ledger/src", "services/kernel/src", "services/actions/src", "services/research/src", "services/workshop/src", "services/gateway/src", "integrations", "integrations/policy_opena", "packages/huiji_contracts/src", "tests", "."]
+testpaths = ["tests"]
+addopts = "-q"

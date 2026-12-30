@@ -1,4 +1,14 @@
-# 枢机架构安装指南（v0.6.1）
+# 枢机架构安装指南（v0.6.2）
+
+## 0. 一条命令打开新 UI（推荐先做这个）
+
+解压后直接运行（不需要数据库、模型密钥、npm）：
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-ui.ps1
+```
+
+脚本会用 .venv、或 uv 自动定位的 Python 3.12（或系统 python）启动 pps/public-console/server.py，并在浏览器打开 http://127.0.0.1:8788/ 。在页面写一条观察即可跑完「观察 → 评价 → 决定 → 行动/独立回读 → 反思」，数据保存在本机 .local/public-console/。这是公开演示 UI（规则驱动、不调用大模型）；下面是完整构建与完整本地栈。
 
 ## 1. 环境要求
 

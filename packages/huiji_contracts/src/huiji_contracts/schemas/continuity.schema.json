@@ -1,0 +1,490 @@
+{
+  "$defs": {
+    "ModelMigrationStatus": {
+      "enum": [
+        "planned",
+        "evaluating",
+        "passed",
+        "failed",
+        "rolled_back"
+      ],
+      "title": "ModelMigrationStatus",
+      "type": "string"
+    },
+    "ModelMigrationTrial": {
+      "additionalProperties": false,
+      "properties": {
+        "consistency_findings": {
+          "default": [],
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Consistency Findings",
+          "type": "array"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "from_model": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "From Model",
+          "type": "string"
+        },
+        "frozen_snapshot_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Frozen Snapshot Id",
+          "type": "string"
+        },
+        "reviewer_role": {
+          "default": "evaluation_pending_independent_review",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Reviewer Role",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ModelMigrationStatus"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "to_model": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "To Model",
+          "type": "string"
+        },
+        "trial_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Trial Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trial_id",
+        "subject_id",
+        "from_model",
+        "to_model",
+        "frozen_snapshot_id",
+        "started_at",
+        "status"
+      ],
+      "title": "ModelMigrationTrial",
+      "type": "object"
+    },
+    "RollbackPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "code_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Code Version",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "data_backup_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data Backup Ref"
+        },
+        "reason": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "rollback_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Rollback Id",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rollback_id",
+        "subject_id",
+        "created_at",
+        "reason",
+        "snapshot_id",
+        "code_version"
+      ],
+      "title": "RollbackPoint",
+      "type": "object"
+    },
+    "SkillStatus": {
+      "enum": [
+        "candidate",
+        "active",
+        "suspended",
+        "retired"
+      ],
+      "title": "SkillStatus",
+      "type": "string"
+    },
+    "SkillVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "skill_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Skill Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/SkillStatus"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "skill_id",
+        "version",
+        "status",
+        "description",
+        "created_at"
+      ],
+      "title": "SkillVersion",
+      "type": "object"
+    },
+    "StorySnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "autobiography_memory_ids": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Autobiography Memory Ids",
+          "type": "array"
+        },
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "key_relationship_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Key Relationship Refs",
+          "type": "array"
+        },
+        "model_label": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Model Label",
+          "type": "string"
+        },
+        "open_commitment_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Open Commitment Ids",
+          "type": "array"
+        },
+        "skill_version_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Skill Version Ids",
+          "type": "array"
+        },
+        "snapshot_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshot Digest",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "value_commitments": {
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Value Commitments",
+          "type": "array"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "subject_id",
+        "version",
+        "captured_at",
+        "autobiography_memory_ids",
+        "value_commitments",
+        "model_label",
+        "snapshot_digest"
+      ],
+      "title": "StorySnapshot",
+      "type": "object"
+    },
+    "TraitObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_refs": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "trait": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Trait",
+          "type": "string"
+        },
+        "value_label": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Value Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trait",
+        "value_label",
+        "evidence_refs"
+      ],
+      "title": "TraitObservation",
+      "type": "object"
+    },
+    "TraitProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "boundary": {
+          "default": "行为倾向的有来源记录，不是心理量表认证或主观感受证据",
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Boundary",
+          "type": "string"
+        },
+        "observations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TraitObservation"
+          },
+          "title": "Observations",
+          "type": "array"
+        },
+        "previous_profile_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Profile Id"
+        },
+        "profile_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "profile_id",
+        "subject_id",
+        "version",
+        "recorded_at"
+      ],
+      "title": "TraitProfile",
+      "type": "object"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/continuity.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/ModelMigrationTrial"
+    },
+    {
+      "$ref": "#/$defs/RollbackPoint"
+    },
+    {
+      "$ref": "#/$defs/SkillVersion"
+    },
+    {
+      "$ref": "#/$defs/StorySnapshot"
+    },
+    {
+      "$ref": "#/$defs/TraitObservation"
+    },
+    {
+      "$ref": "#/$defs/TraitProfile"
+    }
+  ],
+  "description": "自传/连续性快照、倾向、技能版本、换模试验与回退点",
+  "title": "Huiji contract / continuity",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "continuity",
+  "x-huiji-model-names": [
+    "ModelMigrationTrial",
+    "RollbackPoint",
+    "SkillVersion",
+    "StorySnapshot",
+    "TraitObservation",
+    "TraitProfile"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {
+    "continuity.ModelMigrationTrial": {
+      "decision_requires_time": "通过/失败等终态必须有 finished_at"
+    }
+  }
+}

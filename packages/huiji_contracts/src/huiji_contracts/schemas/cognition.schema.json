@@ -1,0 +1,716 @@
+{
+  "$defs": {
+    "AttentionOutcome": {
+      "enum": [
+        "selected",
+        "dropped_budget",
+        "dropped_low_relevance",
+        "dropped_unavailable",
+        "deferred"
+      ],
+      "title": "AttentionOutcome",
+      "type": "string"
+    },
+    "AttentionSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "active_goal_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Active Goal Ids",
+          "type": "array"
+        },
+        "budget_tokens": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget Tokens"
+        },
+        "considered_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Considered Refs",
+          "type": "array"
+        },
+        "decided_at": {
+          "format": "date-time",
+          "title": "Decided At",
+          "type": "string"
+        },
+        "dropped_reasons": {
+          "default": {},
+          "patternProperties": {
+            "^[A-Za-z0-9][A-Za-z0-9_.:-]*$": {
+              "$ref": "#/$defs/AttentionOutcome"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "title": "Dropped Reasons",
+          "type": "object"
+        },
+        "dropped_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Dropped Refs",
+          "type": "array"
+        },
+        "selected_event_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Selected Event Ids",
+          "type": "array"
+        },
+        "selected_memory_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Selected Memory Ids",
+          "type": "array"
+        },
+        "selection_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Selection Id",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "used_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Used Tokens"
+        }
+      },
+      "required": [
+        "selection_id",
+        "subject_id",
+        "decided_at"
+      ],
+      "title": "AttentionSelection",
+      "type": "object"
+    },
+    "CognitiveStatus": {
+      "enum": [
+        "observed",
+        "inferred",
+        "guessed",
+        "interpretation",
+        "decided",
+        "verified_knowledge"
+      ],
+      "title": "CognitiveStatus",
+      "type": "string"
+    },
+    "Counterexample": {
+      "additionalProperties": false,
+      "properties": {
+        "counterexample_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Counterexample Id",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "hypothesis_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Hypothesis Ref",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "counterexample_id",
+        "subject_id",
+        "hypothesis_ref",
+        "description",
+        "evidence_refs",
+        "recorded_at"
+      ],
+      "title": "Counterexample",
+      "type": "object"
+    },
+    "DecisionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "chosen_option": {
+          "anyOf": [
+            {
+              "maxLength": 50000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chosen Option"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "decision_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "deliberation_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Deliberation Id",
+          "type": "string"
+        },
+        "grounds": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Grounds",
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/DeliberationOutcome"
+        },
+        "permission_request_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Permission Request Ref"
+        },
+        "rejected_options": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RejectedOption"
+          },
+          "title": "Rejected Options",
+          "type": "array"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "unresolved": {
+          "default": [],
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        }
+      },
+      "required": [
+        "decision_id",
+        "subject_id",
+        "deliberation_id",
+        "created_at",
+        "outcome"
+      ],
+      "title": "DecisionRecord",
+      "type": "object"
+    },
+    "DeliberationOutcome": {
+      "enum": [
+        "act",
+        "ask",
+        "wait",
+        "continue_observing",
+        "rest",
+        "refuse",
+        "record_unresolved"
+      ],
+      "title": "DeliberationOutcome",
+      "type": "string"
+    },
+    "DeliberationRun": {
+      "additionalProperties": false,
+      "properties": {
+        "attention_selection_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attention Selection Id"
+        },
+        "chosen_option": {
+          "anyOf": [
+            {
+              "maxLength": 50000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chosen Option"
+        },
+        "context_snapshot_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Context Snapshot Id",
+          "type": "string"
+        },
+        "counterexample_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Counterexample Refs",
+          "type": "array"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "goal_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Goal Refs",
+          "type": "array"
+        },
+        "graph_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Graph Version",
+          "type": "string"
+        },
+        "hypotheses": {
+          "default": [],
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "model_name": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Model Version",
+          "type": "string"
+        },
+        "options": {
+          "default": [],
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliberationOutcome"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "run_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CognitiveStatus",
+          "default": "decided"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "trigger_event_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trigger Event Ref"
+        }
+      },
+      "required": [
+        "run_id",
+        "subject_id",
+        "started_at",
+        "context_snapshot_id",
+        "model_name",
+        "model_version",
+        "graph_version"
+      ],
+      "title": "DeliberationRun",
+      "type": "object"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "option_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Option Id",
+          "type": "string"
+        },
+        "permissions_required": {
+          "default": [],
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Permissions Required",
+          "type": "array"
+        },
+        "proposed_by": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Proposed By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "option_id",
+        "description",
+        "proposed_by"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "ReflectionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "goal_adjustment_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Goal Adjustment Refs",
+          "type": "array"
+        },
+        "memory_candidate_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Memory Candidate Ids",
+          "type": "array"
+        },
+        "model_name": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Model Version",
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Observations",
+          "type": "array"
+        },
+        "reflection_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Reflection Id",
+          "type": "string"
+        },
+        "skill_proposal_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Skill Proposal Refs",
+          "type": "array"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "trigger_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Trigger Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reflection_id",
+        "subject_id",
+        "created_at",
+        "trigger_ref",
+        "observations",
+        "model_name",
+        "model_version"
+      ],
+      "title": "ReflectionRecord",
+      "type": "object"
+    },
+    "RejectedOption": {
+      "additionalProperties": false,
+      "properties": {
+        "option": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Option",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "option",
+        "reason"
+      ],
+      "title": "RejectedOption",
+      "type": "object"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/cognition.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/AttentionSelection"
+    },
+    {
+      "$ref": "#/$defs/Counterexample"
+    },
+    {
+      "$ref": "#/$defs/DecisionRecord"
+    },
+    {
+      "$ref": "#/$defs/DeliberationRun"
+    },
+    {
+      "$ref": "#/$defs/Option"
+    },
+    {
+      "$ref": "#/$defs/ReflectionRecord"
+    },
+    {
+      "$ref": "#/$defs/RejectedOption"
+    }
+  ],
+  "description": "注意选择、选项、反例、审议、决定与反思",
+  "title": "Huiji contract / cognition",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "cognition",
+  "x-huiji-model-names": [
+    "AttentionSelection",
+    "Counterexample",
+    "DecisionRecord",
+    "DeliberationRun",
+    "Option",
+    "ReflectionRecord",
+    "RejectedOption"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {
+    "cognition.AttentionSelection": {
+      "explained_drops": "每个 ignored ref 必须有落选原因，不得以结果代替理由"
+    },
+    "cognition.DecisionRecord": {
+      "grounded_choice": "决定必须选择候选并有依据，未决不伪装决定"
+    },
+    "cognition.DeliberationRun": {
+      "consistent_choice": "chosen_option 必须属于 options 且与 outcome 一致"
+    }
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "content_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Digest",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "creator": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Creator",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "storage_uri": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Storage Uri",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "kind",
+        "storage_uri",
+        "content_digest",
+        "version",
+        "created_at",
+        "creator"
+      ],
+      "title": "Artifact",
+      "type": "object"
+    },
+    "CommandLog": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_at": {
+          "format": "date-time",
+          "title": "Accepted At",
+          "type": "string"
+        },
+        "attempt_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "command_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "command_type": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Command Type",
+          "type": "string"
+        },
+        "intent_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Intent Id",
+          "type": "string"
+        },
+        "result_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result Ref"
+        },
+        "target": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "world_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "World Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "command_id",
+        "world_id",
+        "intent_id",
+        "attempt_id",
+        "command_type",
+        "target",
+        "accepted_at"
+      ],
+      "title": "CommandLog",
+      "type": "object"
+    },
+    "SimulationRun": {
+      "additionalProperties": false,
+      "properties": {
+        "code_version": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Code Version",
+          "type": "string"
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finished At"
+        },
+        "inputs_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Inputs Digest",
+          "type": "string"
+        },
+        "is_synthetic": {
+          "default": true,
+          "title": "Is Synthetic",
+          "type": "boolean"
+        },
+        "outputs_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outputs Ref"
+        },
+        "run_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "scenario_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Scenario Ref",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "world_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "World Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "world_id",
+        "scenario_ref",
+        "seed",
+        "code_version",
+        "inputs_digest",
+        "started_at"
+      ],
+      "title": "SimulationRun",
+      "type": "object"
+    },
+    "WorldEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "state_ref": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "State Ref",
+          "type": "string"
+        },
+        "valid_from": {
+          "format": "date-time",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "world_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "World Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_id",
+        "world_id",
+        "kind",
+        "state_ref",
+        "valid_from"
+      ],
+      "title": "WorldEntity",
+      "type": "object"
+    },
+    "WorldSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "state_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "State Digest",
+          "type": "string"
+        },
+        "state_ref": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "State Ref",
+          "type": "string"
+        },
+        "version_label": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Version Label",
+          "type": "string"
+        },
+        "world_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "World Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "world_id",
+        "captured_at",
+        "state_ref",
+        "state_digest",
+        "version_label"
+      ],
+      "title": "WorldSnapshot",
+      "type": "object"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/world.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/Artifact"
+    },
+    {
+      "$ref": "#/$defs/CommandLog"
+    },
+    {
+      "$ref": "#/$defs/SimulationRun"
+    },
+    {
+      "$ref": "#/$defs/WorldEntity"
+    },
+    {
+      "$ref": "#/$defs/WorldSnapshot"
+    }
+  ],
+  "description": "世界快照、实体、工件、命令日志与模拟运行",
+  "title": "Huiji contract / world",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "world",
+  "x-huiji-model-names": [
+    "Artifact",
+    "CommandLog",
+    "SimulationRun",
+    "WorldEntity",
+    "WorldSnapshot"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {}
+}

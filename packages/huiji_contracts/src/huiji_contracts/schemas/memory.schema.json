@@ -1,0 +1,552 @@
+{
+  "$defs": {
+    "EvidenceLink": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_kind": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Evidence Kind",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Evidence Ref",
+          "type": "string"
+        },
+        "link_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Link Id",
+          "type": "string"
+        },
+        "memory_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Memory Id",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "relation": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Relation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "link_id",
+        "memory_id",
+        "evidence_kind",
+        "evidence_ref",
+        "relation",
+        "recorded_at"
+      ],
+      "title": "EvidenceLink",
+      "type": "object"
+    },
+    "MemoryConflict": {
+      "additionalProperties": false,
+      "properties": {
+        "conflict_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Conflict Id",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "detected_at": {
+          "format": "date-time",
+          "title": "Detected At",
+          "type": "string"
+        },
+        "left_memory_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Left Memory Id",
+          "type": "string"
+        },
+        "resolution_status": {
+          "default": "unresolved",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Resolution Status",
+          "type": "string"
+        },
+        "right_memory_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Right Memory Id",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "conflict_id",
+        "subject_id",
+        "left_memory_id",
+        "right_memory_id",
+        "detected_at",
+        "description"
+      ],
+      "title": "MemoryConflict",
+      "type": "object"
+    },
+    "MemoryItem": {
+      "additionalProperties": false,
+      "properties": {
+        "consent_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consent Ref"
+        },
+        "content": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "content_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Digest"
+        },
+        "kind": {
+          "$ref": "#/$defs/MemoryKind"
+        },
+        "memory_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Memory Id",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        },
+        "source_refs": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/MemoryStatus"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "version": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "memory_id",
+        "subject_id",
+        "kind",
+        "status",
+        "content",
+        "source_refs",
+        "recorded_at"
+      ],
+      "title": "MemoryItem",
+      "type": "object"
+    },
+    "MemoryKind": {
+      "enum": [
+        "episodic",
+        "semantic",
+        "skill",
+        "relational",
+        "autobiographical",
+        "unresolved_question"
+      ],
+      "title": "MemoryKind",
+      "type": "string"
+    },
+    "MemoryStatus": {
+      "enum": [
+        "candidate",
+        "active",
+        "revised",
+        "retracted",
+        "superseded",
+        "expired"
+      ],
+      "title": "MemoryStatus",
+      "type": "string"
+    },
+    "MemoryUseEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "memory_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Memory Id",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "subject_id": {
+          "maxLength": 200,
+          "pattern": "^[a-z][a-z0-9_-]*:[A-Za-z0-9_.-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "use_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Use Id",
+          "type": "string"
+        },
+        "used_at": {
+          "format": "date-time",
+          "title": "Used At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "use_id",
+        "memory_id",
+        "subject_id",
+        "used_at",
+        "purpose"
+      ],
+      "title": "MemoryUseEvent",
+      "type": "object"
+    },
+    "MemoryVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "memory_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Memory Id",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 50000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "source_refs": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/MemoryStatus"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "memory_id",
+        "version",
+        "recorded_at",
+        "status",
+        "content",
+        "source_refs"
+      ],
+      "title": "MemoryVersion",
+      "type": "object"
+    },
+    "Retraction": {
+      "additionalProperties": false,
+      "properties": {
+        "affected_downstream_refs": {
+          "default": [],
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+            "type": "string"
+          },
+          "title": "Affected Downstream Refs",
+          "type": "array"
+        },
+        "memory_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Memory Id",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "retracted_at": {
+          "format": "date-time",
+          "title": "Retracted At",
+          "type": "string"
+        },
+        "retraction_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Retraction Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "retraction_id",
+        "memory_id",
+        "reason",
+        "retracted_at"
+      ],
+      "title": "Retraction",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "content_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Digest"
+        },
+        "kind": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "locator": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "source_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "status": {
+          "default": "unverified",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "kind",
+        "locator",
+        "recorded_at"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "$id": "https://huiji.local/contracts/0.1.0/memory.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "#/$defs/EvidenceLink"
+    },
+    {
+      "$ref": "#/$defs/MemoryConflict"
+    },
+    {
+      "$ref": "#/$defs/MemoryItem"
+    },
+    {
+      "$ref": "#/$defs/MemoryUseEvent"
+    },
+    {
+      "$ref": "#/$defs/MemoryVersion"
+    },
+    {
+      "$ref": "#/$defs/Retraction"
+    },
+    {
+      "$ref": "#/$defs/Source"
+    }
+  ],
+  "description": "来源、记忆版本、证据链接、冲突、撤回与使用事件",
+  "title": "Huiji contract / memory",
+  "x-huiji-contract-version": "huiji.contract/1",
+  "x-huiji-domain": "memory",
+  "x-huiji-model-names": [
+    "EvidenceLink",
+    "MemoryConflict",
+    "MemoryItem",
+    "MemoryUseEvent",
+    "MemoryVersion",
+    "Retraction",
+    "Source"
+  ],
+  "x-huiji-package-version": "0.1.0",
+  "x-huiji-semantic-guards-not-expressible-in-json-schema": {
+    "memory.MemoryConflict": {
+      "not_self": "冲突必须连接两条不同记忆"
+    },
+    "memory.MemoryItem": {
+      "validity": "valid_to 与 valid_from、valid_to 与记录时间不得倒置"
+    }
+  }
+}

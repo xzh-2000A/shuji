@@ -1,0 +1,114 @@
+# 《枢机》L6 观测采集器配置（OpenTelemetry Collector Contrib 0.167.0）。
+#
+# 真实接线：网关的 HTTP span 经 OTLP 进入本采集器再转 Tempo；运行器结构化日志
+# （cognition/gateway/projection）经 filelog 进入本采集器再转 Loki；Prometheus 直接
+# 抓取网关 /metrics 与本采集器自身指标。
+#
+# 隐私硬约束（docs/08 §L6）：只放行白名单字段，私人正文、真实对话、密钥不得进共享遥测。
+# 实测结论（2026-12-26 探针，.local/runtime/obs/probe）：
+#   - redaction 处理器只按 allowed_keys 清洗 attributes，**不会**清洗 body，原始正文会泄漏；
+#   - transform + keep_matching_keys(attributes, 正则) + set(body, 常量) 才能真正做到白名单。
+# 因此本文件统一用 transform 白名单，并强制把 body 换成常量。
+#
+# 路径与端口由 scripts/runtime.py 通过环境变量注入，不写死本机绝对路径。
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 127.0.0.1:4317
+      http:
+        endpoint: 127.0.0.1:4318
+  filelog/cognition:
+    include:
+      - ${env:HUIJI_LOG_DIR}/cognition.log
+    start_at: end
+    resource:
+      service.name: huiji-cognition
+    operators:
+      - type: json_parser
+        parse_from: body
+        parse_to: attributes
+        on_error: drop_quiet
+  filelog/gateway:
+    include:
+      - ${env:HUIJI_LOG_DIR}/gateway.log
+    start_at: end
+    resource:
+      service.name: huiji-gateway
+    operators:
+      - type: json_parser
+        parse_from: body
+        parse_to: attributes
+        on_error: drop_quiet
+  filelog/projection:
+    include:
+      - ${env:HUIJI_LOG_DIR}/projection.log
+    start_at: end
+    resource:
+      service.name: huiji-projection
+    operators:
+      - type: json_parser
+        parse_from: body
+        parse_to: attributes
+        on_error: drop_quiet
+
+processors:
+  memory_limiter:
+    check_interval: 5s
+    limit_mib: 256
+    spike_limit_mib: 64
+  # 日志白名单：只保留运行事件标识字段，其余（error/relay/consume 及任何未知键）一律丢弃，
+  # body 换成常量，杜绝正文与异常文本进入 Loki。
+  transform/log_whitelist:
+    error_mode: ignore
+    log_statements:
+      - context: log
+        statements:
+          - keep_matching_keys(attributes, "^(log[.]file[.]name|at|kind|signal|key|choice|selected|goal_id|observation_id|decision_id|reflection_id|revision_id|workflow_id|counts)$")
+          - set(body, "huiji-runtime-event")
+  # Span 白名单：只保留路由/方法/状态码与本工程自有 huiji.* 字段；
+  # 查询串、完整 URL、user-agent、peer 地址等一律丢弃。
+  transform/span_whitelist:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        statements:
+          - keep_matching_keys(attributes, "^(http[.]route|http[.]request[.]method|http[.]method|http[.]response[.]status_code|http[.]status_code|huiji[.].*)$")
+  batch:
+    send_batch_size: 512
+    timeout: 2s
+
+exporters:
+  otlp_http/tempo:
+    endpoint: http://127.0.0.1:14318
+    tls:
+      insecure: true
+  otlp_http/loki:
+    endpoint: http://127.0.0.1:3100/otlp
+    tls:
+      insecure: true
+
+extensions:
+  health_check:
+    endpoint: 127.0.0.1:13133
+
+service:
+  telemetry:
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: 8888
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, transform/span_whitelist, batch]
+      exporters: [otlp_http/tempo]
+    logs:
+      receivers: [filelog/cognition, filelog/gateway, filelog/projection, otlp]
+      processors: [memory_limiter, transform/log_whitelist, batch]
+      exporters: [otlp_http/loki]
